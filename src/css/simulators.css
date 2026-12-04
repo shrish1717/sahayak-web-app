@@ -1,0 +1,335 @@
+/* ==========================================================================
+   Sahayak — Shared Safe Sandbox Simulator Styles (Member 3)
+   Warm Editorial & Tactile Craft + WCAG 2.2 AAA Touch Targets
+   ========================================================================== */
+
+:root {
+  --sim-bg-canvas: #FAF8F5;
+  --sim-bg-card: #FFFFFF;
+  --sim-bg-subtle: #F3EFEA;
+  --sim-text-primary: #1C1917;
+  --sim-text-secondary: #57534E;
+  --sim-accent: #1E40AF;
+  --sim-accent-hover: #1D4ED8;
+  --sim-accent-soft: #DBEAFE;
+  --sim-success-bg: #ECFDF5;
+  --sim-success-border: #10B981;
+  --sim-success-text: #065F46;
+  --sim-warn-bg: #FFFBEB;
+  --sim-warn-border: #D97706;
+  --sim-warn-text: #92400E;
+  --sim-border: #D6D3D1;
+  --sim-bezel-dark: #292524;
+  --sim-bezel-inner: #1C1917;
+  --sim-font-heading: 'Lora', Georgia, serif;
+  --sim-font-body: 'Plus Jakarta Sans', 'Noto Sans', 'Noto Sans Kannada',
+    'Noto Sans Devanagari', 'Noto Sans Bengali', 'Noto Sans Tamil',
+    'Noto Sans Gujarati', sans-serif;
+  --sim-radius-phone: 32px;
+  --sim-radius-card: 14px;
+  --sim-radius-btn: 12px;
+  --sim-touch-min: 52px;
+  --sim-shadow-phone: 0 14px 32px rgba(28, 25, 23, 0.14);
+}
+
+/* High-Contrast Mode Support */
+[data-contrast='high'] .sahayak-sim-wrapper,
+.sahayak-sim-wrapper.high-contrast {
+  --sim-bg-canvas: #000000;
+  --sim-bg-card: #121212;
+  --sim-bg-subtle: #1E1E1E;
+  --sim-text-primary: #FFFFFF;
+  --sim-text-secondary: #E5E7EB;
+  --sim-accent: #60A5FA;
+  --sim-accent-hover: #93C5FD;
+  --sim-accent-soft: #1E3A8A;
+  --sim-success-bg: #052E16;
+  --sim-success-border: #34D399;
+  --sim-success-text: #A7F3D0;
+  --sim-warn-bg: #451A03;
+  --sim-warn-border: #FBBF24;
+  --sim-warn-text: #FDE68A;
+  --sim-border: #9CA3AF;
+}
+
+/* Regional Script Comfort Spacing */
+.sahayak-sim-wrapper[data-lang='kn'],
+.sahayak-sim-wrapper[data-lang='hi'],
+.sahayak-sim-wrapper[data-lang='mr'],
+.sahayak-sim-wrapper[data-lang='bn'],
+.sahayak-sim-wrapper[data-lang='ta'],
+.sahayak-sim-wrapper[data-lang='gu'],
+.sahayak-sim-wrapper .regional-text {
+  line-height: 1.85;
+}
+
+.sahayak-sim-wrapper {
+  font-family: var(--sim-font-body);
+  color: var(--sim-text-primary);
+  line-height: 1.65;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 12px;
+}
+
+/* Keycap Badge for Exact English Phone Labels ([[Settings]], [[Install]], etc.) */
+.sim-keycap,
+.ui-keycap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 700;
+  font-size: 0.92em;
+  line-height: 1.2;
+  padding: 3px 10px;
+  margin: 0 2px;
+  border-radius: 999px;
+  background-color: var(--sim-accent-soft);
+  color: var(--sim-accent);
+  border: 1.5px solid var(--sim-accent);
+  white-space: nowrap;
+  vertical-align: baseline;
+}
+
+/* Mock Smartphone Outer Shell */
+.sim-phone-frame {
+  width: 100%;
+  max-width: 376px;
+  background-color: var(--sim-bezel-dark);
+  border-radius: var(--sim-radius-phone);
+  padding: 14px;
+  box-shadow: var(--sim-shadow-phone);
+  border: 2px solid #44403C;
+}
+
+.sim-phone-notch {
+  width: 92px;
+  height: 8px;
+  background-color: var(--sim-bezel-inner);
+  border-radius: 999px;
+  margin: 0 auto 10px;
+}
+
+/* Inner Mock Screen */
+.sim-phone-screen {
+  background-color: var(--sim-bg-canvas);
+  color: var(--sim-text-primary);
+  border-radius: 22px;
+  min-height: 460px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  border: 1px solid var(--sim-border);
+  overflow: hidden;
+}
+
+.sim-screen-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 10px;
+  border-bottom: 1.5px solid var(--sim-border);
+}
+
+.sim-screen-title {
+  font-family: var(--sim-font-heading);
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin: 0;
+  color: var(--sim-text-primary);
+}
+
+.sim-safe-pill {
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background-color: var(--sim-success-bg);
+  color: var(--sim-success-text);
+  border: 1px solid var(--sim-success-border);
+  flex-shrink: 0;
+}
+
+/* Interactive Buttons & Controls (52px–56px Minimum Touch Targets) */
+.sim-btn {
+  min-height: var(--sim-touch-min);
+  min-width: var(--sim-touch-min);
+  padding: 12px 16px;
+  border-radius: var(--sim-radius-btn);
+  border: 2px solid var(--sim-border);
+  background-color: var(--sim-bg-card);
+  color: var(--sim-text-primary);
+  font-family: var(--sim-font-body);
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: transform 0.12s ease, background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.sim-btn:hover,
+.sim-btn:focus-visible {
+  border-color: var(--sim-accent);
+  background-color: var(--sim-bg-subtle);
+  outline: 3px solid var(--sim-accent);
+  outline-offset: 2px;
+}
+
+.sim-btn:active {
+  transform: scale(0.98);
+}
+
+.sim-btn-primary {
+  background-color: var(--sim-accent);
+  color: #FFFFFF;
+  border-color: var(--sim-accent);
+}
+
+.sim-btn-primary:hover,
+.sim-btn-primary:focus-visible {
+  background-color: var(--sim-accent-hover);
+  border-color: var(--sim-accent-hover);
+  color: #FFFFFF;
+}
+
+.sim-btn-block {
+  width: 100%;
+}
+
+/* List Rows & Toggles inside Mock Screen */
+.sim-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sim-row-card {
+  min-height: 56px;
+  padding: 12px 14px;
+  border-radius: var(--sim-radius-card);
+  background-color: var(--sim-bg-card);
+  border: 1.5px solid var(--sim-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  cursor: pointer;
+  text-align: left;
+  width: 100%;
+  font-size: 1rem;
+  color: var(--sim-text-primary);
+}
+
+.sim-row-card:hover,
+.sim-row-card:focus-visible {
+  border-color: var(--sim-accent);
+  outline: 3px solid var(--sim-accent);
+  outline-offset: 1px;
+}
+
+.sim-row-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.sim-row-label {
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.sim-row-sub {
+  font-size: 0.88rem;
+  color: var(--sim-text-secondary);
+}
+
+/* Calm Positive Feedback Banner (No Harsh Error Buzzers) */
+.sim-feedback {
+  padding: 14px 16px;
+  border-radius: var(--sim-radius-card);
+  font-size: 0.98rem;
+  font-weight: 600;
+  border-left: 5px solid var(--sim-accent);
+  background-color: var(--sim-accent-soft);
+  color: var(--sim-text-primary);
+}
+
+.sim-feedback.is-success {
+  background-color: var(--sim-success-bg);
+  border-left-color: var(--sim-success-border);
+  color: var(--sim-success-text);
+}
+
+.sim-feedback.is-gentle-guide {
+  background-color: var(--sim-warn-bg);
+  border-left-color: var(--sim-warn-border);
+  color: var(--sim-warn-text);
+}
+
+/* Bottom Navigation Bar inside Mock Phone */
+.sim-phone-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 8px;
+  border-top: 1.5px solid var(--sim-border);
+}
+
+.sim-reset-btn {
+  min-height: var(--sim-touch-min);
+  padding: 10px 16px;
+  border-radius: var(--sim-radius-btn);
+  background-color: transparent;
+  border: 1.5px solid var(--sim-border);
+  color: var(--sim-text-secondary);
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.sim-reset-btn:hover,
+.sim-reset-btn:focus-visible {
+  color: var(--sim-text-primary);
+  border-color: var(--sim-accent);
+  outline: 2px solid var(--sim-accent);
+}
+
+/* Optional: Torch & Power Controls inside Mock Phone */
+.sim-torch-indicator {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 64px;
+  padding: 12px 16px;
+  border-radius: var(--sim-radius-card);
+  border: 2px dashed var(--sim-border);
+  background-color: var(--sim-bg-subtle);
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+
+.sim-torch-indicator.is-on {
+  border-style: solid;
+  border-color: #F59E0B;
+  background-color: #FEF3C7;
+  color: #78350F;
+  box-shadow: 0 0 18px rgba(245, 158, 11, 0.35);
+}
+
+.sim-power-status {
+  padding: 12px 14px;
+  border-radius: var(--sim-radius-card);
+  border: 1.5px solid var(--sim-border);
+  background-color: var(--sim-bg-card);
+  font-weight: 600;
+}
