@@ -1,0 +1,14 @@
+# Windows & macOS system files
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# VS Code editor settings
+.vscode/
+
+# Node packages & build folders (in case you add libraries later)
+node_modules/
+dist/
+
+# Environment variables (if you add API keys later)
+.env
