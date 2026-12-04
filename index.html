@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#1d4ed8">
+  <meta name="description" content="Sahayak — Senior-friendly offline smartphone companion with 7-language support, voice search, common doubts hub, 8-icon symbol glossary, interactive simulators, and 1-tap printable cheat sheets.">
+  <title>Sahayak — Offline Smartphone Companion</title>
+
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" sizes="192x192" href="src/assets/icons/icon-192.png">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d4ed8'/%3E%3Crect x='18' y='9' width='28' height='46' rx='5' fill='none' stroke='%23ffffff' stroke-width='4'/%3E%3Ccircle cx='32' cy='47' r='2.5' fill='%23ffffff'/%3E%3C/svg%3E">
+
+  <!-- Member 1, Member 3 & Member 2 Stylesheets -->
+  <link rel="stylesheet" href="src/css/theme.css">
+  <link rel="stylesheet" href="src/css/typography.css">
+  <link rel="stylesheet" href="src/css/layout.css">
+  <link rel="stylesheet" href="src/css/simulators.css">
+  <link rel="stylesheet" href="src/css/print.css">
+
+  <!-- Layered fallback skeleton CSS: automatically overridden by Member 1's unlayered CSS when merged -->
+  <style>
+    @layer fallback {
+      :root {
+        --bg: #f8fafc;
+        --surface: #ffffff;
+        --surface-alt: #f1f5f9;
+        --text: #0f172a;
+        --muted: #475569;
+        --primary: #1d4ed8;
+        --primary-hover: #1e40af;
+        --primary-soft: #eff6ff;
+        --border: #cbd5e1;
+        --success-bg: #dcfce7;
+        --success-text: #166534;
+        --warn-bg: #fef3c7;
+        --warn-text: #92400e;
+        --focus: #f59e0b;
+        --radius: 14px;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+        font-size: 18px;
+        line-height: 1.5;
+        color: var(--text);
+        background: var(--bg);
+      }
+
+      [hidden],
+      .hidden {
+        display: none !important;
+      }
+
+      :focus-visible {
+        outline: 3px solid var(--focus);
+        outline-offset: 2px;
+      }
+
+      .container,
+      .app-container {
+        max-width: 960px;
+        margin: 0 auto;
+        padding: 0 16px;
+      }
+
+      #app-header {
+        background: var(--surface);
+        border-bottom: 1px solid var(--border);
+        padding: 14px 0;
+      }
+
+      .header-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      .header-tools {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      .brand-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        text-decoration: none;
+        color: var(--text);
+        font-weight: 800;
+        font-size: 1.25rem;
+      }
+
+      .brand-badge {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 38px;
+        height: 38px;
+        border-radius: 10px;
+        background: var(--primary);
+        color: #ffffff;
+        font-size: 1.1rem;
+      }
+
+      .status-badge {
+        font-size: 0.875rem;
+        font-weight: 600;
+        padding: 6px 12px;
+        border-radius: 999px;
+        background: var(--surface-alt);
+        color: var(--muted);
+        border: 1px solid var(--border);
+      }
+
+      .status-badge.is-ready {
+        background: var(--success-bg);
+        color: var(--success-text);
+        border-color: #86efac;
+      }
+
+      .status-badge.is-offline {
+        background: var(--warn-bg);
+        color: var(--warn-text);
+        border-color: #fcd34d;
+      }
+
+      .breadcrumbs {
+        padding: 12px 0 4px;
+      }
+
+      .breadcrumb-list {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+        font-size: 0.95rem;
+      }
+
+      .breadcrumb-item + .breadcrumb-item::before {
+        content: "›";
+        margin-right: 8px;
+        color: var(--muted);
+        font-weight: 700;
+      }
+
+      .breadcrumb-item a {
+        color: var(--primary);
+        font-weight: 600;
+        text-decoration: underline;
+        padding: 4px 2px;
+      }
+
+      .breadcrumb-item span[aria-current="page"] {
+        color: var(--text);
+        font-weight: 700;
+      }
+
+      .search-section {
+        padding: 14px 0;
+      }
+
+      .search-box {
+        background: var(--surface);
+        border: 2px solid var(--border);
+        border-radius: var(--radius);
+        padding: 14px;
+        box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+      }
+
+      .search-label {
+        display: block;
+        font-weight: 700;
+        margin-bottom: 8px;
+        font-size: 1rem;
+      }
+
+      .search-row {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      .search-input {
+        flex: 1 1 240px;
+        min-height: 48px;
+        padding: 10px 14px;
+        font-size: 1rem;
+        border: 2px solid var(--border);
+        border-radius: 10px;
+        color: var(--text);
+        background: #ffffff;
+      }
+
+      .search-input:focus {
+        border-color: var(--primary);
+      }
+
+      .voice-status {
+        margin: 8px 0 0;
+        font-size: 0.92rem;
+        color: var(--muted);
+        min-height: 1.3em;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        min-height: 48px;
+        padding: 10px 18px;
+        border-radius: 10px;
+        font-size: 1rem;
+        font-weight: 700;
+        cursor: pointer;
+        border: 2px solid transparent;
+        text-decoration: none;
+        transition: background-color 0.15s ease, border-color 0.15s ease;
+      }
+
+      .btn-sm {
+        min-height: 42px;
+        padding: 8px 14px;
+        font-size: 0.95rem;
+      }
+
+      .btn-primary {
+        background: var(--primary);
+        color: #ffffff;
+      }
+
+      .btn-primary:hover {
+        background: var(--primary-hover);
+      }
+
+      .btn-secondary {
+        background: var(--surface-alt);
+        color: var(--text);
+        border-color: var(--border);
+      }
+
+      .btn-secondary:hover {
+        background: #e2e8f0;
+      }
+
+      .btn-outline {
+        background: #ffffff;
+        color: var(--primary);
+        border-color: var(--primary);
+      }
+
+      .btn-outline:hover {
+        background: var(--primary-soft);
+      }
+
+      .btn.is-listening {
+        background: #dc2626;
+        color: #ffffff;
+        border-color: #b91c1c;
+      }
+
+      .doubts-hub {
+        margin-top: 14px;
+        background: var(--primary-soft);
+        border: 2px solid #93c5fd;
+        border-radius: var(--radius);
+        padding: 16px;
+      }
+
+      .doubts-hub-title {
+        margin: 0 0 4px;
+        font-size: 1.15rem;
+      }
+
+      .doubts-hub-summary {
+        margin: 0 0 12px;
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+
+      .doubts-hub-results {
+        display: grid;
+        gap: 12px;
+      }
+
+      .doubt-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 16px;
+      }
+
+      .doubt-card-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-bottom: 6px;
+      }
+
+      .doubt-question {
+        margin: 0;
+        font-size: 1.1rem;
+        color: var(--text);
+      }
+
+      .doubt-match-badge {
+        font-size: 0.8rem;
+        font-weight: 700;
+        padding: 4px 10px;
+        border-radius: 999px;
+        background: var(--primary-soft);
+        color: var(--primary);
+        border: 1px solid #bfdbfe;
+      }
+
+      .doubt-answer {
+        margin: 0 0 10px;
+        color: var(--text);
+      }
+
+      .doubt-steps {
+        margin: 0 0 12px;
+        padding-left: 22px;
+      }
+
+      .doubt-steps li {
+        margin-bottom: 6px;
+      }
+
+      .doubt-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .doubt-empty {
+        background: var(--surface);
+        border-radius: 12px;
+        padding: 14px;
+        border: 1px solid var(--border);
+      }
+
+      .quick-doubt-chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 10px;
+      }
+
+      .chip-btn {
+        min-height: 40px;
+        padding: 6px 14px;
+        border-radius: 999px;
+        border: 1px solid var(--primary);
+        background: #ffffff;
+        color: var(--primary);
+        font-weight: 600;
+        font-size: 0.92rem;
+        cursor: pointer;
+      }
+
+      .chip-btn:hover {
+        background: var(--primary-soft);
+      }
+
+      #app-main {
+        padding: 8px 0 36px;
+      }
+
+      .screen-heading {
+        margin: 8px 0 6px;
+        font-size: 1.6rem;
+        line-height: 1.25;
+      }
+
+      .screen-subtitle {
+        margin: 0 0 18px;
+        color: var(--muted);
+      }
+
+      .category-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 14px;
+        margin-bottom: 28px;
+      }
+
+      .category-card {
+        text-align: left;
+        background: var(--surface);
+        border: 2px solid var(--border);
+        border-radius: var(--radius);
+        padding: 18px;
+        cursor: pointer;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        color: var(--text);
+        transition: border-color 0.15s ease, transform 0.1s ease;
+      }
+
+      .category-card:hover {
+        border-color: var(--primary);
+        transform: translateY(-1px);
+      }
+
+      .category-card-title {
+        font-size: 1.15rem;
+        font-weight: 800;
+        color: var(--primary);
+      }
+
+      .category-card-desc {
+        font-size: 0.95rem;
+        color: var(--muted);
+      }
+
+      .category-card-meta {
+        margin-top: auto;
+        padding-top: 6px;
+        font-size: 0.85rem;
+        font-weight: 700;
+        color: var(--text);
+      }
+
+      .glossary-section {
+        background: var(--surface);
+        border: 2px solid var(--border);
+        border-radius: var(--radius);
+        padding: 20px;
+      }
+
+      .section-header-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-bottom: 14px;
+      }
+
+      .section-header-row h2 {
+        margin: 0;
+        font-size: 1.35rem;
+      }
+
+      .section-header-row p {
+        margin: 2px 0 0;
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+
+      .glossary-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+        gap: 12px;
+      }
+
+      .glossary-card {
+        text-align: left;
+        background: var(--surface-alt);
+        border: 2px solid transparent;
+        border-radius: 12px;
+        padding: 14px;
+        cursor: pointer;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        color: var(--text);
+      }
+
+      .glossary-card:hover {
+        border-color: var(--primary);
+        background: #ffffff;
+      }
+
+      .glossary-card.is-selected {
+        background: var(--primary-soft);
+        border-color: var(--primary);
+      }
+
+      .glossary-icon {
+        width: 38px;
+        height: 38px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--primary);
+      }
+
+      .glossary-icon svg {
+        width: 32px;
+        height: 32px;
+      }
+
+      .glossary-name {
+        font-weight: 800;
+        font-size: 1rem;
+      }
+
+      .glossary-short {
+        font-size: 0.88rem;
+        color: var(--muted);
+      }
+
+      .glossary-detail {
+        margin-top: 14px;
+        background: var(--primary-soft);
+        border: 1px solid #bfdbfe;
+        border-radius: 12px;
+        padding: 16px;
+        display: flex;
+        gap: 14px;
+        align-items: flex-start;
+      }
+
+      .glossary-detail-icon {
+        width: 44px;
+        height: 44px;
+        flex-shrink: 0;
+        color: var(--primary);
+      }
+
+      .glossary-detail-icon svg {
+        width: 40px;
+        height: 40px;
+      }
+
+      .glossary-detail-body h3 {
+        margin: 0 0 6px;
+        font-size: 1.15rem;
+      }
+
+      .glossary-detail-body p {
+        margin: 0 0 4px;
+        font-size: 0.96rem;
+      }
+
+      .screen-toolbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-bottom: 14px;
+      }
+
+      .lesson-list {
+        display: grid;
+        gap: 12px;
+      }
+
+      .lesson-card {
+        width: 100%;
+        text-align: left;
+        background: var(--surface);
+        border: 2px solid var(--border);
+        border-radius: var(--radius);
+        padding: 16px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        color: var(--text);
+      }
+
+      .lesson-card:hover {
+        border-color: var(--primary);
+      }
+
+      .lesson-card-num {
+        width: 38px;
+        height: 38px;
+        border-radius: 999px;
+        background: var(--primary);
+        color: #ffffff;
+        font-weight: 800;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+
+      .lesson-card-body {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+      }
+
+      .lesson-card-title {
+        font-weight: 800;
+        font-size: 1.1rem;
+      }
+
+      .lesson-card-summary {
+        font-size: 0.95rem;
+        color: var(--muted);
+      }
+
+      .lesson-card-arrow {
+        font-size: 1.5rem;
+        color: var(--primary);
+        font-weight: 700;
+      }
+
+      .lesson-panel {
+        background: var(--surface);
+        border: 2px solid var(--border);
+        border-radius: var(--radius);
+        padding: 22px;
+      }
+
+      .lesson-steps {
+        margin: 16px 0;
+        padding-left: 24px;
+      }
+
+      .lesson-steps li {
+        margin-bottom: 12px;
+        font-size: 1.05rem;
+      }
+
+      .keycap,
+      .keycap-badge {
+        display: inline-block;
+        padding: 1px 7px;
+        font-family: inherit;
+        font-size: 0.92em;
+        font-weight: 700;
+        background: var(--surface-alt);
+        border: 1px solid var(--border);
+        border-bottom-width: 2px;
+        border-radius: 6px;
+      }
+
+      .lesson-tip {
+        background: var(--primary-soft);
+        border-left: 4px solid var(--primary);
+        padding: 12px 14px;
+        border-radius: 8px;
+        margin-top: 14px;
+      }
+
+      #app-footer {
+        border-top: 1px solid var(--border);
+        padding: 16px 0;
+        color: var(--muted);
+        font-size: 0.9rem;
+        text-align: center;
+        background: var(--surface);
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Member 1 Slot: 7-Language Onboarding Gate -->
+  <div id="screen-onboarding" class="hidden no-print"></div>
+
+  <!-- Member 1 Top Accessibility Toolbar + Member 2 Offline Badge -->
+  <header id="app-header" class="no-print">
+    <div id="top-accessibility-bar" class="container header-inner">
+      <a href="?screen=home" id="brand-home-link" class="brand-link">
+        <span class="brand-badge" aria-hidden="true">S</span>
+        <span data-i18n="appTitle">Sahayak</span>
+      </a>
+      <div id="accessibility-controls" class="header-tools toolbar-group">
+        <button type="button" class="btn btn-sm btn-secondary" data-font-scale="100">A</button>
+        <button type="button" class="btn btn-sm btn-secondary" data-font-scale="115">A+</button>
+        <button type="button" class="btn btn-sm btn-secondary" data-font-scale="135">A++</button>
+        <button type="button" id="btn-toggle-contrast" class="btn btn-sm btn-secondary">High Contrast</button>
+        <button type="button" id="btn-open-onboarding" class="btn btn-sm btn-outline">Language</button>
+        <span id="offline-status" class="status-badge" aria-live="polite">Checking offline status…</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <nav id="breadcrumbs" class="breadcrumbs no-print" aria-label="Breadcrumb"></nav>
+
+    <section id="search-section" class="search-section no-print" aria-label="Search Common Doubts">
+      <div class="search-box">
+        <form id="search-form" role="search">
+          <label for="search-input" class="search-label" data-i18n="searchLabel">Ask a question or search a phone problem (type or use voice)</label>
+          <div class="search-row">
+            <input
+              id="search-input"
+              class="search-input"
+              type="search"
+              placeholder="Try: no sound, wifi, batery, upi, whatsapp, scam..."
+              autocomplete="off"
+              aria-describedby="voice-status"
+            >
+            <button type="button" id="clear-search-btn" class="btn btn-secondary" hidden>Clear</button>
+            <button type="button" id="voice-search-btn" class="btn btn-primary" aria-pressed="false">Voice Search</button>
+          </div>
+          <p id="voice-status" class="voice-status" aria-live="polite"></p>
+        </form>
+
+        <section id="doubts-hub" class="doubts-hub" hidden aria-label="Common Doubts Hub">
+          <h2 class="doubts-hub-title">Common Doubts Hub</h2>
+          <p id="doubts-hub-summary" class="doubts-hub-summary"></p>
+          <div id="doubts-hub-results" class="doubts-hub-results"></div>
+        </section>
+      </div>
+    </section>
+
+    <main id="app-main" class="no-print">
+      <!-- Screen 1: Home -->
+      <section id="screen-home" data-screen="home" aria-labelledby="home-heading">
+        <h1 id="home-heading" class="screen-heading" data-i18n="homeHeading">Learn Your Phone Step by Step</h1>
+        <p class="screen-subtitle" data-i18n="homeSubtitle">Choose a topic below or use the 8-icon symbol guide.</p>
+
+        <div id="category-grid" class="category-grid" aria-label="Lesson Categories"></div>
+
+        <section id="glossary-section" class="glossary-section" aria-labelledby="glossary-heading">
+          <div class="section-header-row">
+            <div>
+              <h2 id="glossary-heading" data-i18n="glossaryHeading">Visual Phone Symbol Glossary</h2>
+              <p data-i18n="glossarySubtitle">Tap any of the 8 common phone symbols to see what it means.</p>
+            </div>
+            <button type="button" id="print-glossary-btn" class="btn btn-outline">1-Tap Print Cheat Sheet</button>
+          </div>
+          <div id="glossary-grid" class="glossary-grid"></div>
+          <div id="glossary-detail" class="glossary-detail" aria-live="polite"></div>
+        </section>
+      </section>
+
+      <!-- Screen 2: Category Menu -->
+      <section id="screen-category" data-screen="category" hidden aria-hidden="true" aria-labelledby="category-title">
+        <div class="screen-toolbar">
+          <button type="button" id="back-to-home-btn" class="btn btn-secondary">Back to Home</button>
+        </div>
+        <h1 id="category-title" class="screen-heading"></h1>
+        <p id="category-description" class="screen-subtitle"></p>
+        <div id="lesson-list" class="lesson-list"></div>
+      </section>
+
+      <!-- Screen 3: Lesson View -->
+      <section id="screen-lesson" data-screen="lesson" hidden aria-hidden="true" aria-labelledby="lesson-title">
+        <div class="screen-toolbar">
+          <button type="button" id="back-to-category-btn" class="btn btn-secondary">Back to Category</button>
+          <button type="button" id="print-lesson-btn" class="btn btn-outline">1-Tap Print Lesson Sheet</button>
+        </div>
+        <article class="lesson-panel">
+          <h1 id="lesson-title" class="screen-heading"></h1>
+          <p id="lesson-summary" class="screen-subtitle"></p>
+
+          <!-- Member 1 Slot: Synchronized Listen to Steps Audio Narration -->
+          <div id="lesson-audio-slot" class="no-print"></div>
+
+          <ol id="lesson-steps" class="lesson-steps"></ol>
+          <div id="lesson-tip" class="lesson-tip" hidden></div>
+
+          <!-- Member 3 & Member 4 Slot: Interactive Mock-Phone Simulator Host -->
+          <div id="simulator-host" class="no-print"></div>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <!-- 1-Tap Printable Cheat Sheet Container (visible when printing via print.css) -->
+  <section id="print-cheat-sheet" class="print-cheat-sheet" aria-hidden="true"></section>
+
+  <footer id="app-footer" class="no-print">
+    <div class="container">
+      Sahayak — Works offline once loaded. Tap <strong>1-Tap Print Cheat Sheet</strong> anytime for a paper copy.
+    </div>
+  </footer>
+
+  <!-- Member 1 & Member 2 Classic Scripts -->
+  <script defer src="src/data/i18n-ui.js"></script>
+  <script defer src="src/data/doubts.js"></script>
+  <script defer src="src/js/state-storage.js"></script>
+  <script defer src="src/js/i18n-engine.js"></script>
+  <script defer src="src/js/onboarding.js"></script>
+  <script defer src="src/js/speech-tts.js"></script>
+
+  <!-- Member 3 & Member 4 ES Module Data & Simulators -->
+  <script type="module" src="src/data/lessons-device-security.js"></script>
+  <script type="module" src="src/data/lessons-comm-safety.js"></script>
+  <script type="module" src="src/js/simulators-device.js"></script>
+  <script type="module" src="src/js/simulators-comm-upi.js"></script>
+  <script type="module" src="src/js/simulator-host.js"></script>
+
+  <!-- Member 2 Core Routing, Search, Glossary/Print & App Shell -->
+  <script defer src="src/js/router.js"></script>
+  <script defer src="src/js/search-doubts.js"></script>
+  <script defer src="src/js/glossary-print.js"></script>
+  <script defer src="src/js/app.js"></script>
+</body>
+</html>
