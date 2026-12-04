@@ -1,0 +1,133 @@
+.hidden {
+  display: none !important;
+}
+
+.app-container {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 24px 20px 48px;
+}
+
+/* Top Accessibility Toolbar */
+#top-accessibility-bar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background-color: var(--bg-card);
+  border-bottom: 1.5px solid var(--border-subtle);
+  padding: 12px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.toolbar-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+/* WCAG 2.2 AAA Minimum Touch Targets (54px height) */
+button,
+.btn,
+.lang-card,
+.category-card,
+.lesson-row {
+  min-height: 54px;
+  min-width: 48px;
+  padding: 12px 20px;
+  border-radius: 12px;
+  border: 1.5px solid var(--border-subtle);
+  background-color: var(--bg-card);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+}
+
+button:hover,
+.lang-card:hover,
+.category-card:hover,
+.lesson-row:hover {
+  border-color: var(--accent-primary);
+  transform: translateY(-2px);
+}
+
+button:focus-visible,
+input:focus-visible,
+[tabindex]:focus-visible {
+  outline: 3px solid var(--accent-primary);
+  outline-offset: 3px;
+}
+
+.btn-primary {
+  background-color: var(--accent-primary);
+  color: #FFFFFF;
+  border-color: var(--accent-primary);
+}
+
+[data-theme="high-contrast"] .btn-primary {
+  color: #000000;
+}
+
+.btn-primary:hover {
+  background-color: var(--accent-primary-hover);
+}
+
+/* First-Screen Onboarding Gate */
+#screen-onboarding {
+  max-width: 840px;
+  margin: 32px auto;
+  padding: 28px;
+  background-color: var(--bg-card);
+  border: 1.5px solid var(--border-subtle);
+  border-radius: 16px;
+  box-shadow: var(--shadow-card);
+}
+
+.lang-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 16px;
+  margin: 20px 0 28px;
+}
+
+.lang-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  padding: 18px 20px;
+}
+
+.lang-card.is-selected {
+  border: 2.5px solid var(--accent-primary);
+  background-color: var(--badge-bg);
+}
+
+.preview-box {
+  margin: 24px 0;
+  padding: 20px;
+  border-radius: 12px;
+  border: 1.5px dashed var(--accent-primary);
+  background-color: var(--bg-canvas);
+}
+
+/* Synchronized TTS Step Highlighting */
+.step-card {
+  background-color: var(--bg-card);
+  border: 1.5px solid var(--border-subtle);
+  border-radius: 14px;
+  padding: 20px 24px;
+  margin-bottom: 16px;
+}
+
+.step-card.is-speaking {
+  border: 2.5px solid var(--accent-primary);
+  background-color: var(--badge-bg);
+}
