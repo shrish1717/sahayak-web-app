@@ -1,0 +1,27 @@
+{
+  "name": "Phone Helper — Digital Companion",
+  "short_name": "Phone Helper",
+  "description": "Senior-friendly offline smartphone guide with 7-language support, voice search, common doubts hub, 8-icon symbol glossary, interactive simulators, and printable cheat sheets.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f8fafc",
+  "theme_color": "#1d4ed8",
+  "lang": "en",
+  "categories": ["education", "utilities"],
+  "icons": [
+    {
+      "src": "src/assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "src/assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
