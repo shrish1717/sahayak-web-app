@@ -1,0 +1,42 @@
+@import url('https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Noto+Sans+Bengali:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Gujarati:wght@400;600;700&family=Noto+Sans+Kannada:wght@400;600;700&family=Noto+Sans+Tamil:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap');
+
+html[data-font-scale="100"] { font-size: 18px; }
+html[data-font-scale="115"] { font-size: 20.7px; }
+html[data-font-scale="135"] { font-size: 24.3px; }
+
+body {
+  font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', 'Noto Sans Kannada', 'Noto Sans Bengali', 'Noto Sans Tamil', 'Noto Sans Gujarati', sans-serif;
+  line-height: 1.65;
+}
+
+html:not([lang="en"]) body {
+  line-height: 1.85;
+}
+
+h1, h2, .editorial-title {
+  font-family: 'Lora', 'Noto Sans Devanagari', 'Noto Sans Kannada', 'Noto Sans Bengali', 'Noto Sans Tamil', 'Noto Sans Gujarati', serif;
+  line-height: 1.25;
+  margin-top: 0;
+}
+
+h1 { font-size: 2rem; }
+h2 { font-size: 1.45rem; }
+h3 { font-size: 1.2rem; line-height: 1.35; margin-top: 0; }
+
+p, li {
+  max-width: 65ch;
+}
+
+.phone-term {
+  display: inline-block;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 700;
+  font-size: 0.92em;
+  background-color: var(--badge-bg);
+  color: var(--badge-text);
+  border: 1.5px solid var(--badge-border);
+  border-radius: 6px;
+  padding: 1px 8px;
+  margin: 0 2px;
+  line-height: 1.4;
+}
