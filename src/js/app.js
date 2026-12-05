@@ -227,9 +227,15 @@
   function localize(value) {
     if (value == null) return '';
     if (typeof value === 'string') {
-      if (global.I18nEngine && typeof global.I18nEngine.t === 'function') {
-        const translated = global.I18nEngine.t(value);
-        if (translated && translated !== value) return translated;
+      const lang = getActiveLang();
+      const dict = (global.I18N_UI && global.I18N_UI[lang]) || (global.I18N_UI && global.I18N_UI.en);
+      if (dict) {
+        const parts = value.split('.');
+        let resolved = dict;
+        for (const part of parts) {
+          resolved = resolved && resolved[part];
+        }
+        if (typeof resolved === 'string') return resolved;
       }
       return value;
     }
@@ -242,13 +248,14 @@
 
   function formatStepHtml(stepRaw) {
     const text = localize(stepRaw);
-    if (global.I18nEngine && typeof global.I18nEngine.formatKeycaps === 'function') {
-      return global.I18nEngine.formatKeycaps(text);
-    }
-    if (typeof global.renderAnchoredText === 'function') {
-      return global.renderAnchoredText(text);
-    }
-    return escapeHtml(text).replace(/\[\[([^\]]+)\]\]/g, '<kbd class="keycap sahayak-keycap keycap-badge">$1</kbd>');
+    const escaped = String(text)
+      .replace(/&/g, '&')
+      .replace(/</g, '<')
+      .replace(/>/g, '>');
+    return escaped.replace(
+      /\[\[([^\]]+)\]\]/g,
+      '<kbd class="phone-term keycap sahayak-keycap keycap-badge">$1</kbd>'
+    );
   }
 
   function buildJoinedCatalog(categories, lessons) {
