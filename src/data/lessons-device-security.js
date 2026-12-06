@@ -18,9 +18,7 @@ export const SUPPORTED_LANGUAGES = [
   { code: 'gu', label: 'Gujarati', nativeLabel: 'ગુજરાતી', speechLang: 'gu-IN', dir: 'ltr' }
 ];
 
-export const SUPPORTED_LANGUAGES = ['en', 'kn', 'hi', 'mr', 'bn', 'ta', 'gu'];
-
-const L = (en, kn, hi, mr, bn, ta, gu) => ({
+export const L = (en, kn, hi, mr, bn, ta, gu) => ({
   en,
   kn,
   hi,
