@@ -994,3 +994,57 @@ window.SahayakDeviceSim = {
     }
   }
 };
+
+function createSimulatorHostRenderer(fixedLessonId) {
+  return function renderDeviceSimulatorInHost(ctx) {
+    if (!ctx || !ctx.viewport) return undefined;
+
+    const initialLang =
+      typeof ctx.getLanguage === 'function'
+        ? ctx.getLanguage()
+        : getSavedLanguage('en');
+
+    const mountNode = document.createElement('div');
+    ctx.viewport.innerHTML = '';
+    ctx.viewport.appendChild(mountNode);
+
+    const instance = createDeviceSimulator(mountNode, {
+      lang: initialLang,
+      lessonId: fixedLessonId || ctx.simulatorId
+    });
+
+    if (!instance) return undefined;
+
+    if (window.SahayakDeviceSim) {
+      window.SahayakDeviceSim._instance = instance;
+    }
+
+    return {
+      destroy() {
+        if (window.SahayakDeviceSim && window.SahayakDeviceSim._instance === instance) {
+          window.SahayakDeviceSim._instance = null;
+        }
+        if (typeof instance.destroy === 'function') {
+          instance.destroy();
+        }
+      }
+    };
+  };
+}
+
+export const DEVICE_SIMULATORS = DEVICE_SECURITY_LESSONS.reduce((registry, lesson) => {
+  const renderer = createSimulatorHostRenderer(lesson.id);
+  registry[lesson.id] = renderer;
+  if (lesson.simulatorType && !registry[lesson.simulatorType]) {
+    registry[lesson.simulatorType] = renderer;
+  }
+  return registry;
+}, {});
+
+Object.keys(ICON_PLACEMENTS).forEach((lessonId) => {
+  if (!DEVICE_SIMULATORS[lessonId]) {
+    DEVICE_SIMULATORS[lessonId] = createSimulatorHostRenderer(lessonId);
+  }
+});
+
+export default DEVICE_SIMULATORS;

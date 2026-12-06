@@ -18,7 +18,9 @@ export const SUPPORTED_LANGUAGES = [
   { code: 'gu', label: 'Gujarati', nativeLabel: 'ગુજરાતી', speechLang: 'gu-IN', dir: 'ltr' }
 ];
 
-export const L = (en, kn, hi, mr, bn, ta, gu) => ({
+export const SUPPORTED_LANGUAGES = ['en', 'kn', 'hi', 'mr', 'bn', 'ta', 'gu'];
+
+const L = (en, kn, hi, mr, bn, ta, gu) => ({
   en,
   kn,
   hi,
@@ -79,6 +81,7 @@ export const DEVICE_SECURITY_CATEGORIES = [
   {
     id: 'internet-apps-connections',
     categoryNumber: 2,
+    legacyIds: ['internet-apps'],
     icon: 'wifi',
     title: L(
       'Internet, Apps & Device Connections',
@@ -1178,3 +1181,13 @@ export const DEVICE_SECURITY_LESSONS = [
     ]
   }
 ];
+
+if (typeof window !== 'undefined') {
+  window.SAHAYAK_DEVICE_SECURITY_DATA = {
+    SUPPORTED_LANGUAGES,
+    DEVICE_SECURITY_CATEGORIES,
+    DEVICE_SECURITY_LESSONS,
+    SMARTPHONE_ICONS
+  };
+  window.LESSONS_DEVICE_SECURITY = DEVICE_SECURITY_LESSONS;
+}
