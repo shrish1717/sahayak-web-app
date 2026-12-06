@@ -402,11 +402,13 @@
     activeSimController = null;
     if (simulatorSlot) simulatorSlot.innerHTML = '';
 
+    if (global.SahayakTTS && typeof global.SahayakTTS.stop === 'function') {
+      global.SahayakTTS.stop();
+    }
     if (global.SpeechTTS && typeof global.SpeechTTS.stop === 'function') {
       global.SpeechTTS.stop();
     }
   }
-
   function notifyTeamLessonHooks(category, lesson) {
     const simulatorSlot = document.getElementById('simulator-host');
     const audioSlot = document.getElementById('lesson-audio-slot');
@@ -431,21 +433,37 @@
       }
     }
 
-    if (audioSlot && global.SpeechTTS) {
-      const stepsRaw = Array.isArray(lesson.steps) ? lesson.steps : localize(lesson.steps);
-      const plainSteps = (Array.isArray(stepsRaw) ? stepsRaw : []).map((s) => {
-        if (s && typeof s === 'object' && !Array.isArray(s)) {
-          return `${localize(s.title)} ${localize(s.text)}`.replace(/\[\[([^\]]+)\]\]/g, '$1').trim();
-        }
-        return String(localize(s)).replace(/\[\[([^\]]+)\]\]/g, '$1');
-      });
-      if (typeof global.SpeechTTS.setSteps === 'function') {
-        global.SpeechTTS.setSteps(plainSteps, lang, audioSlot);
-      } else if (typeof global.SpeechTTS.load === 'function') {
-        global.SpeechTTS.load(plainSteps, lang);
+    if (audioSlot) {
+      audioSlot.innerHTML = '';
+      if (global.SahayakTTS && typeof global.SahayakTTS.speakSteps === 'function') {
+        const ui = (global.I18N_UI && global.I18N_UI[lang]) || (global.I18N_UI && global.I18N_UI.en) || {};
+        const listenLabel = (ui.nav && ui.nav.listenSteps) || '🔊 Listen to Steps';
+        const stopLabel = (ui.nav && ui.nav.stopListening) || '⏹ Stop Audio';
+
+        const audioBtn = document.createElement('button');
+        audioBtn.type = 'button';
+        audioBtn.id = 'btn-listen-steps';
+        audioBtn.className = 'btn btn-secondary';
+        audioBtn.textContent = listenLabel;
+
+        let isPlaying = false;
+        audioBtn.addEventListener('click', () => {
+          if (isPlaying || ('speechSynthesis' in global && global.speechSynthesis.speaking)) {
+            global.SahayakTTS.stop();
+            isPlaying = false;
+            audioBtn.textContent = listenLabel;
+            return;
+          }
+          const stepEls = document.querySelectorAll('#lesson-steps .step-card');
+          if (!stepEls.length) return;
+          isPlaying = true;
+          audioBtn.textContent = stopLabel;
+          global.SahayakTTS.speakSteps(stepEls, lang);
+        });
+
+        audioSlot.appendChild(audioBtn);
       }
     }
-
     global.dispatchEvent(
       new CustomEvent('app:lessonopen', {
         detail: {

@@ -16,21 +16,42 @@ window.SahayakTTS = {
       .trim();
   },
 
+  clearNotice() {
+    const existing = document.getElementById('sahayak-tts-notice');
+    if (existing) existing.remove();
+  },
+
   getVoice(locale) {
-    if (!('speechSynthesis' in window)) return null;
+    if (!('speechSynthesis' in window)) return { voice: null, hasLocalMatch: false };
     const voices = window.speechSynthesis.getVoices();
-    return (
+    const langPrefix = locale.split('-')[0].toLowerCase();
+
+    const exact =
       voices.find((v) => v.lang.toLowerCase() === locale.toLowerCase()) ||
-      voices.find((v) => v.lang.toLowerCase().startsWith(locale.split('-')[0])) ||
-      voices.find((v) => v.lang.toLowerCase().includes('in')) ||
-      null
-    );
+      voices.find((v) => v.lang.toLowerCase().startsWith(langPrefix)) ||
+      null;
+
+    return { voice: exact, hasLocalMatch: Boolean(exact) };
+  },
+
+  showOfflineVoiceNotice(langCode) {
+    this.clearNotice();
+    const notice = document.createElement('div');
+    notice.id = 'sahayak-tts-notice';
+    notice.style.cssText =
+      'margin: 10px 0; padding: 12px 16px; border-radius: 10px; background: #FEF3C7; color: #92400E; border: 1.5px solid #F59E0B; font-size: 0.95rem; font-weight: 600;';
+    notice.textContent =
+      `You are offline and your phone does not have a ${langCode.toUpperCase()} offline voice pack installed. Connect to the internet to hear audio, or follow the numbered steps below.`;
+
+    const slot = document.getElementById('lesson-audio-slot');
+    if (slot) slot.appendChild(notice);
   },
 
   stop() {
     if ('speechSynthesis' in window) {
       window.speechSynthesis.cancel();
     }
+    this.clearNotice();
     document.querySelectorAll('.step-card.is-speaking').forEach((el) => {
       el.classList.remove('is-speaking');
     });
@@ -41,11 +62,16 @@ window.SahayakTTS = {
     this.stop();
 
     const locale = this.localeMap[langCode] || 'en-IN';
+    const { voice, hasLocalMatch } = this.getVoice(locale);
+
+    if (!navigator.onLine && !hasLocalMatch) {
+      this.showOfflineVoiceNotice(langCode);
+      return;
+    }
+
     const utterance = new SpeechSynthesisUtterance(this.cleanForSpeech(text));
     utterance.lang = locale;
     utterance.rate = 0.88;
-
-    const voice = this.getVoice(locale);
     if (voice) utterance.voice = voice;
     if (typeof onEndCallback === 'function') utterance.onend = onEndCallback;
 
@@ -57,7 +83,13 @@ window.SahayakTTS = {
     this.stop();
 
     const locale = this.localeMap[langCode] || 'en-IN';
-    const voice = this.getVoice(locale);
+    const { voice, hasLocalMatch } = this.getVoice(locale);
+
+    if (!navigator.onLine && !hasLocalMatch) {
+      this.showOfflineVoiceNotice(langCode);
+      return;
+    }
+
     const items = Array.from(stepElements);
     let index = 0;
 
@@ -83,10 +115,19 @@ window.SahayakTTS = {
         speakNext();
       };
 
-      utterance.onerror = () => this.stop();
+      utterance.onerror = () => {
+        this.stop();
+        if (!navigator.onLine) this.showOfflineVoiceNotice(langCode);
+      };
+
       window.speechSynthesis.speak(utterance);
     };
 
     speakNext();
   }
 };
+
+if ('speechSynthesis' in window) {
+  window.speechSynthesis.getVoices();
+  window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+}
