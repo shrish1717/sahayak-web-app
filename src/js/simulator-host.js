@@ -621,3 +621,66 @@ export default {
   formatKeycapText,
   playGentleChime
 };
+
+const DEVICE_SIMULATOR_IDS = [
+  'power-on-off',
+  'torch-flashlight',
+  'saving-contacts',
+  'brightness-volume-ringtone',
+  'camera-and-photos',
+  'alarms-medicine-reminders',
+  'emergency-calls-sos',
+  'searching-installed-app',
+  'changing-wallpaper',
+  'screen-lock-fingerprint',
+  'keypad-languages',
+  'wifi-and-hotspot',
+  'installing-app-safely',
+  'uninstalling-unwanted-app',
+  'bluetooth-pairing',
+  'google-youtube-search',
+  'find-my-device',
+  'google-play-protect',
+  'managing-app-permissions',
+  'phone-and-app-updates',
+  'hiding-lock-screen-notifications',
+  'sim-security-and-backup'
+];
+
+function createHostRenderer(fixedLessonId) {
+  return function renderInHost(ctx) {
+    if (!ctx || !ctx.viewport) return;
+    const activeLang = typeof ctx.getLanguage === 'function' ? ctx.getLanguage() : getSavedLanguage('en');
+    const hostMount = document.createElement('div');
+    ctx.viewport.innerHTML = '';
+    ctx.viewport.appendChild(hostMount);
+
+    const inst = createDeviceSimulator(hostMount, {
+      lang: activeLang,
+      lessonId: fixedLessonId || ctx.simulatorId
+    });
+
+    return {
+      destroy() {
+        if (inst && typeof inst.destroy === 'function') {
+          inst.destroy();
+        }
+      }
+    };
+  };
+}
+
+export const DEVICE_SIMULATORS = DEVICE_SECURITY_LESSONS.reduce((acc, lesson) => {
+  acc[lesson.id] = createHostRenderer(lesson.id);
+  if (lesson.simulatorType && !acc[lesson.simulatorType]) {
+    acc[lesson.simulatorType] = createHostRenderer(lesson.id);
+  }
+  return acc;
+}, {});
+
+DEVICE_SIMULATOR_IDS.forEach((id) => {
+  if (!DEVICE_SIMULATORS[id]) {
+    DEVICE_SIMULATORS[id] = createHostRenderer(id);
+  }
+});
+

@@ -34,6 +34,8 @@
 
 /* High-Contrast Mode Support */
 [data-contrast='high'] .sahayak-sim-wrapper,
+[data-theme='high-contrast'] .sahayak-sim-wrapper,
+.high-contrast .sahayak-sim-wrapper,
 .sahayak-sim-wrapper.high-contrast {
   --sim-bg-canvas: #000000;
   --sim-bg-card: #121212;
