@@ -1,26 +1,30 @@
 :root {
-  --bg-canvas: #FAF8F5;
-  --bg-card: #FFFFFF;
-  --text-primary: #1C1917;
-  --text-secondary: #44403C;
-  --accent-primary: #1E40AF;
-  --accent-primary-hover: #1E3A8A;
-  --accent-success: #15803D;
-  --accent-warning: #B45309;
-  --border-subtle: #E7E5E4;
-  --badge-bg: #EFF6FF;
-  --badge-border: #1E40AF;
-  --badge-text: #1E40AF;
-  --shadow-card: 0 2px 8px rgba(28, 25, 23, 0.05);
+  --bg-canvas: #F8F4EC;            /* Warm Linen Paper */
+  --bg-card: #FFFFFF;              /* Crisp White Cards */
+  --bg-hero: #FDF8EE;              /* Soft Marigold-Tinted Hero Card */
+  --text-primary: #0F2942;         /* Deep Peacock Navy Headings & Ink */
+  --text-secondary: #334155;       /* Warm Slate Subtitles */
+  --accent-primary: #0F766E;       /* Peacock Teal Primary Buttons */
+  --accent-primary-hover: #115E59; /* Deeper Peacock Teal Hover */
+  --accent-marigold: #B45309;      /* Rich Marigold Amber Highlights */
+  --accent-success: #15803D;       /* Forest Emerald Confirmations */
+  --accent-warning: #C2410C;       /* Warm Terracotta Tip Accent */
+  --border-subtle: #E2D9C8;        /* Warm Sand Border */
+  --badge-bg: #FFFBEB;             /* Soft Saffron Keycap Fill */
+  --badge-border: #D97706;         /* Marigold Keycap Border */
+  --badge-text: #92400E;           /* Deep Amber Keycap Text */
+  --shadow-card: 0 3px 12px rgba(15, 41, 66, 0.06);
 }
 
 [data-theme="high-contrast"] {
   --bg-canvas: #000000;
   --bg-card: #0A0A0A;
+  --bg-hero: #0A0A0A;
   --text-primary: #FFFFFF;
   --text-secondary: #FDE047;
   --accent-primary: #FACC15;
   --accent-primary-hover: #FEF08A;
+  --accent-marigold: #FACC15;
   --accent-success: #4ADE80;
   --accent-warning: #FB923C;
   --border-subtle: #FFFFFF;
