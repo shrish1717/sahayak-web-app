@@ -13,8 +13,9 @@
   position: sticky;
   top: 0;
   z-index: 50;
-  background-color: var(--bg-card);
-  border-bottom: 1.5px solid var(--border-subtle);
+  background-color: #FFFFFF;
+  border-bottom: 2px solid #E2D9C8;
+  box-shadow: 0 2px 8px rgba(15, 41, 66, 0.05);
   padding: 12px 20px;
   display: flex;
   flex-wrap: wrap;
@@ -65,18 +66,38 @@ input:focus-visible,
   outline-offset: 3px;
 }
 
-.btn-primary {
-  background-color: var(--accent-primary);
+.btn-primary,
+#voice-search-btn {
+  background-color: #0F766E;
   color: #FFFFFF;
-  border-color: var(--accent-primary);
+  border-color: #0F766E;
+  font-weight: 700;
 }
 
-[data-theme="high-contrast"] .btn-primary {
-  color: #000000;
+.btn-primary:hover,
+#voice-search-btn:hover {
+  background-color: #115E59;
+  border-color: #115E59;
 }
 
-.btn-primary:hover {
-  background-color: var(--accent-primary-hover);
+.btn-secondary,
+#back-to-home-btn,
+#back-to-category-btn,
+#print-lesson-btn,
+#search-clear-btn {
+  background-color: #FFFFFF;
+  border: 1.5px solid #0F766E;
+  color: #0F766E;
+  font-weight: 700;
+}
+
+.btn-secondary:hover,
+#back-to-home-btn:hover,
+#back-to-category-btn:hover,
+#print-lesson-btn:hover,
+#search-clear-btn:hover {
+  background-color: #F0FDFA;
+  border-color: #115E59;
 }
 
 /* First-Screen Onboarding Gate */
@@ -118,16 +139,594 @@ input:focus-visible,
   background-color: var(--bg-canvas);
 }
 
-/* Synchronized TTS Step Highlighting */
-.step-card {
-  background-color: var(--bg-card);
-  border: 1.5px solid var(--border-subtle);
+/* Section Headings */
+h1, h2, h3,
+#category-title,
+#lesson-title {
+  color: #0F2942;
+}
+
+/* Hero Search Card */
+#view-hub > section:first-of-type,
+.search-section,
+.hero-search-card {
+  background: linear-gradient(180deg, #FDF8EE 0%, #FAF3E3 100%);
+  border: 1.5px solid #E6D5B8;
+  border-radius: 20px;
+  padding: 22px 24px;
+  box-shadow: 0 4px 14px rgba(180, 83, 9, 0.07);
+}
+
+#search-input {
+  background-color: #FFFFFF;
+  border: 1.5px solid #CBD5E1;
+  border-radius: 12px;
+  color: #0F2942;
+  font-size: 1.05rem;
+}
+
+#search-input:focus {
+  border-color: #0F766E;
+  box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.16);
+}
+
+/* =========================================================
+   Full-Width Horizontal Row-by-Row Categories (Palette 4)
+   ========================================================= */
+#category-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+  margin-top: 18px;
+}
+
+#category-grid .category-card {
+  position: relative;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  width: 100%;
+  min-height: 86px;
+  padding: 18px 24px 18px 28px;
+  border-radius: 16px;
+  border: 1.5px solid #E2D9C8;
+  border-left: 6px solid #0F766E;
+  background: #FFFFFF;
+  box-shadow: 0 3px 10px rgba(15, 41, 66, 0.06);
+  text-align: left;
+  transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
+}
+
+#category-grid .cat-accent-1 { border-left-color: #B45309; }
+#category-grid .cat-accent-2 { border-left-color: #0F766E; }
+#category-grid .cat-accent-3 { border-left-color: #15803D; }
+#category-grid .cat-accent-4 { border-left-color: #C2410C; }
+#category-grid .cat-accent-5 { border-left-color: #1D4ED8; }
+#category-grid .cat-accent-6 { border-left-color: #0F766E; }
+
+#category-grid .category-card:hover,
+#category-grid .category-card:focus-visible {
+  border-color: #0F766E;
+  background: #F4FBF9;
+  transform: translateX(4px);
+  box-shadow: 0 6px 18px rgba(15, 118, 110, 0.14);
+}
+
+.cat-row-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex: 1;
+  min-width: 0;
+}
+
+.cat-step-pill {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 999px;
+  background: #B45309;
+  color: #FFFFFF;
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+.cat-icon-box {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: #FFFBEB;
+  border: 1px solid #FDE68A;
+  font-size: 1.45rem;
+}
+
+.cat-accent-2 .cat-icon-box,
+.cat-accent-6 .cat-icon-box {
+  background: #F0FDFA;
+  border-color: #99F6E4;
+}
+
+.cat-accent-3 .cat-icon-box {
+  background: #F0FDF4;
+  border-color: #BBF7D0;
+}
+
+.cat-row-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.category-card-title {
+  display: block;
+  font-family: 'Lora', Georgia, serif;
+  font-size: 1.24rem;
+  font-weight: 700;
+  color: #0F2942;
+  line-height: 1.3;
+}
+
+.category-card-desc {
+  display: block;
+  font-size: 0.96rem;
+  font-weight: 500;
+  color: #334155;
+  line-height: 1.45;
+  max-width: none;
+}
+
+.cat-row-right {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.cat-count-badge {
+  background: #FFFBEB;
+  color: #92400E;
+  border: 1.5px solid #FCD34D;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 0.92rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.cat-row-arrow {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #0F766E;
+  white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+  #category-grid .category-card {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 16px 18px 16px 22px;
+  }
+  .cat-row-right {
+    width: 100%;
+    justify-content: space-between;
+    padding-top: 10px;
+    border-top: 1px solid #E7E5E4;
+  }
+}
+
+/* =========================================================
+   Screen 2 & Screen 3 — Lessons, Step Cards & Keycaps
+   ========================================================= */
+.lesson-card.lesson-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  background: #FFFFFF;
+  border: 1.5px solid #E2D9C8;
+  border-left: 5px solid #0F766E;
   border-radius: 14px;
-  padding: 20px 24px;
-  margin-bottom: 16px;
+  padding: 16px 20px;
+  margin-bottom: 12px;
+  text-align: left;
+  box-shadow: 0 2px 8px rgba(15, 41, 66, 0.05);
+}
+
+.lesson-card.lesson-row:hover {
+  background: #F0FDFA;
+  border-color: #0F766E;
+  transform: translateX(4px);
+}
+
+.lesson-card-num {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 999px;
+  background: #B45309;
+  color: #FFFFFF;
+  font-weight: 800;
+}
+
+.lesson-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+}
+
+.lesson-card-title {
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: #0F2942;
+}
+
+.lesson-card-summary {
+  font-size: 0.95rem;
+  color: #334155;
+}
+
+.lesson-card-arrow {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #0F766E;
+}
+
+.step-card {
+  background-color: #FFFFFF;
+  border: 1.5px solid #E2D9C8;
+  border-left: 5px solid #0F766E;
+  border-radius: 14px;
+  padding: 18px 22px;
+  margin-bottom: 14px;
+  box-shadow: 0 2px 8px rgba(15, 41, 66, 0.04);
 }
 
 .step-card.is-speaking {
-  border: 2.5px solid var(--accent-primary);
-  background-color: var(--badge-bg);
+  border-color: #B45309;
+  background-color: #FFFBEB;
+}
+
+kbd.phone-term,
+.phone-term,
+.keycap,
+.sahayak-keycap,
+.keycap-badge {
+  display: inline-block;
+  background-color: #FEF3C7 !important;
+  color: #78350F !important;
+  border: 1.5px solid #D97706 !important;
+  border-bottom-width: 3px !important;
+  border-radius: 8px;
+  padding: 2px 10px;
+  margin: 0 3px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 800;
+  font-size: 0.94em;
+  line-height: 1.4;
+  box-shadow: 0 1px 2px rgba(180, 83, 9, 0.12);
+}
+
+#lesson-tip {
+  background-color: #FFFBEB;
+  border: 1.5px solid #FCD34D;
+  border-left: 5px solid #B45309;
+  border-radius: 14px;
+  padding: 16px 20px;
+  color: #78350F;
+  margin-top: 18px;
+}
+
+/* =========================================================
+   Brand Logo & Breadcrumbs
+   ========================================================= */
+#brand-home-link,
+.brand-link,
+.app-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: #0F2942;
+  font-family: 'Lora', Georgia, serif;
+  font-size: 1.45rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+#brand-home-link span:first-child,
+#brand-home-link .brand-badge,
+#brand-home-link .logo-badge,
+.brand-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #0F766E 0%, #115E59 100%);
+  border: 2px solid #F59E0B;
+  color: #FFFFFF;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 1.25rem;
+  font-weight: 800;
+  box-shadow: 0 3px 8px rgba(15, 118, 110, 0.22);
+}
+
+#brand-home-link:hover {
+  color: #0F766E;
+}
+
+#breadcrumbs,
+.breadcrumbs,
+nav[aria-label="Breadcrumb"] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  color: #0F2942;
+  margin: 12px 0 18px;
+}
+
+#breadcrumbs a,
+.breadcrumbs a,
+nav[aria-label="Breadcrumb"] a {
+  color: #0F766E;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+#breadcrumbs a:hover,
+.breadcrumbs a:hover,
+nav[aria-label="Breadcrumb"] a:hover {
+  color: #B45309;
+}
+
+#breadcrumbs span[aria-current="page"],
+.breadcrumbs .current {
+  color: #B45309;
+}
+
+/* =========================================================
+   Visual Phone Symbol Glossary
+   ========================================================= */
+#glossary-modal,
+#glossary-section,
+.glossary-panel,
+.symbol-glossary {
+  background-color: #FFFFFF;
+  border: 1.5px solid #E2D9C8;
+  border-radius: 20px;
+  color: #0F2942;
+}
+
+#glossary-modal h2,
+#glossary-section h2,
+.glossary-panel h2,
+.symbol-glossary h2 {
+  color: #0F2942;
+}
+
+#glossary-grid button,
+#glossary-grid .glossary-card,
+.glossary-grid button,
+.glossary-grid .glossary-card,
+.symbol-card {
+  background-color: #FFFFFF;
+  border: 1.5px solid #E2D9C8;
+  border-radius: 16px;
+  color: #0F2942;
+  transition: border-color 0.16s ease, background-color 0.16s ease, transform 0.16s ease;
+}
+
+#glossary-grid svg,
+.glossary-grid svg,
+.symbol-card svg,
+.glossary-icon {
+  color: #0F766E !important;
+  stroke: #0F766E !important;
+}
+
+#glossary-grid button:hover,
+#glossary-grid .glossary-card:hover,
+#glossary-grid button.is-active,
+#glossary-grid button[aria-pressed="true"],
+.glossary-card.is-active,
+.symbol-card:hover,
+.symbol-card.is-selected {
+  background-color: #F0FDFA;
+  border: 2px solid #0F766E;
+  box-shadow: 0 4px 12px rgba(15, 118, 110, 0.12);
+}
+
+#glossary-detail,
+#glossary-detail-box,
+.glossary-detail,
+.symbol-detail-box {
+  background-color: #FFFBEB !important;
+  border: 1.5px solid #FCD34D !important;
+  border-left: 6px solid #B45309 !important;
+  border-radius: 16px;
+  color: #0F2942;
+}
+
+#glossary-detail h3,
+#glossary-detail-box h3,
+.glossary-detail h3,
+.symbol-detail-box h3 {
+  color: #0F2942;
+}
+
+#glossary-detail strong,
+#glossary-detail-box strong,
+.glossary-detail strong,
+.symbol-detail-box strong {
+  color: #92400E;
+}
+
+#glossary-detail svg,
+#glossary-detail-box svg,
+.glossary-detail svg,
+.symbol-detail-box svg {
+  color: #B45309 !important;
+  stroke: #B45309 !important;
+}
+
+/* =========================================================
+   Voice & Text Search Results (Fixed Card Buttons & Action Pills)
+   ========================================================= */
+
+/* 1. Outer Search Results Container (Soft Warm Marigold) */
+#search-results,
+.search-results,
+[id*="search-result"],
+[class*="search-result"] {
+  background-color: #FFFBEB !important;
+  border: 1.5px solid #FCD34D !important;
+  border-left: 6px solid #B45309 !important;
+  border-radius: 16px !important;
+  padding: 16px 20px !important;
+  color: #0F2942 !important;
+}
+
+/* 2. Each Result Row Button / Card = Crisp White */
+#search-results button,
+.search-results button,
+[id*="search-result"] button,
+[class*="search-result"] button,
+#search-results li,
+.search-results li {
+  background: #FFFFFF !important;
+  background-color: #FFFFFF !important;
+  border: 1.5px solid #E2D9C8 !important;
+  border-left: 5px solid #0F766E !important;
+  border-radius: 14px !important;
+  padding: 14px 18px !important;
+  margin-top: 10px !important;
+  box-shadow: 0 2px 6px rgba(15, 41, 66, 0.05) !important;
+  color: #0F2942 !important;
+}
+
+#search-results button:hover,
+.search-results button:hover,
+[id*="search-result"] button:hover,
+[class*="search-result"] button:hover {
+  background-color: #F0FDFA !important;
+  border-color: #0F766E !important;
+}
+
+/* Category Label Above Lesson Title (Marigold Amber) */
+#search-results button span:first-child,
+#search-results button small,
+[id*="search-result"] button span:first-child,
+[id*="search-result"] button small,
+[class*="search-result"] button span:first-child {
+  color: #B45309 !important;
+  font-weight: 700 !important;
+}
+
+/* Lesson Title (Deep Peacock Navy) */
+#search-results button strong,
+#search-results button h3,
+#search-results button h4,
+[id*="search-result"] button strong,
+[class*="search-result"] button strong {
+  color: #0F2942 !important;
+}
+
+/* 3. "Open Lesson →" Pill Badge Inside the Card (Peacock Teal) */
+#search-results button > span:last-child,
+#search-results button > div:last-child span,
+[id*="search-result"] button > span:last-child,
+[class*="search-result"] button > span:last-child,
+[id*="search-result"] [class*="badge"],
+[id*="search-result"] [class*="cta"],
+[id*="search-result"] [class*="action"],
+[class*="search-result"] [class*="badge"],
+[class*="search-result"] [class*="cta"],
+[class*="search-result"] [class*="action"] {
+  background: #0F766E !important;
+  background-color: #0F766E !important;
+  border: 1.5px solid #0F766E !important;
+  color: #FFFFFF !important;
+  font-weight: 700 !important;
+  border-radius: 10px !important;
+  padding: 10px 18px !important;
+}
+
+/* =========================================================
+   WCAG AAA High-Contrast Mode Safety Overrides
+   ========================================================= */
+[data-theme="high-contrast"] #top-accessibility-bar,
+[data-theme="high-contrast"] #view-hub > section:first-of-type,
+[data-theme="high-contrast"] #category-grid .category-card,
+[data-theme="high-contrast"] .lesson-card.lesson-row,
+[data-theme="high-contrast"] .step-card,
+[data-theme="high-contrast"] #lesson-tip,
+[data-theme="high-contrast"] #glossary-modal,
+[data-theme="high-contrast"] #glossary-section,
+[data-theme="high-contrast"] #glossary-grid button,
+[data-theme="high-contrast"] .glossary-card,
+[data-theme="high-contrast"] #glossary-detail,
+[data-theme="high-contrast"] .glossary-detail,
+[data-theme="high-contrast"] [id*="search-result"],
+[data-theme="high-contrast"] [class*="search-result"],
+[data-theme="high-contrast"] [id*="search-result"] button,
+[data-theme="high-contrast"] [class*="search-result"] button {
+  background: #000000 !important;
+  background-color: #000000 !important;
+  border-color: #FFFFFF !important;
+  color: #FFFFFF !important;
+}
+
+[data-theme="high-contrast"] #voice-search-btn,
+[data-theme="high-contrast"] .btn-primary,
+[data-theme="high-contrast"] .cat-step-pill,
+[data-theme="high-contrast"] .lesson-card-num,
+[data-theme="high-contrast"] #brand-home-link span:first-child,
+[data-theme="high-contrast"] .brand-icon,
+[data-theme="high-contrast"] [id*="search-result"] button > span:last-child,
+[data-theme="high-contrast"] [class*="search-result"] button > span:last-child {
+  background: #FACC15 !important;
+  background-color: #FACC15 !important;
+  color: #000000 !important;
+  border-color: #FACC15 !important;
+}
+
+[data-theme="high-contrast"] .cat-count-badge,
+[data-theme="high-contrast"] .cat-row-arrow,
+[data-theme="high-contrast"] #brand-home-link,
+[data-theme="high-contrast"] #breadcrumbs a,
+[data-theme="high-contrast"] .breadcrumbs a,
+[data-theme="high-contrast"] kbd.phone-term,
+[data-theme="high-contrast"] .phone-term,
+[data-theme="high-contrast"] .keycap {
+  background-color: #000000 !important;
+  color: #FACC15 !important;
+  border-color: #FACC15 !important;
+}
+
+[data-theme="high-contrast"] #glossary-grid svg,
+[data-theme="high-contrast"] .glossary-card svg,
+[data-theme="high-contrast"] #glossary-detail svg {
+  color: #FACC15 !important;
+  stroke: #FACC15 !important;
 }

@@ -516,24 +516,48 @@
       return { screen: state.screen, localize };
     });
 
+    document.addEventListener('click', (event) => {
+      if (
+        event.target.closest(
+          '[data-open-glossary], #btn-glossary, #open-glossary-btn, #glossary-btn, [aria-controls*="glossary"]'
+        )
+      ) {
+        setTimeout(() => {
+          if (typeof global.translateGlossaryUI === 'function') {
+            global.translateGlossaryUI(getActiveLang());
+          }
+        }, 0);
+      }
+    });
     function renderHomeCategories() {
       if (!categoryGridEl) return;
       const catalog = getCatalog();
+      const DEFAULT_ICONS = ['📱', '🌐', '💬', '🧭', '💳', '🛡️'];
+      const ICON_MAP = { contacts: '📱', wifi: '🌐', shield: '🛡️', chat: '💬', services: '🧭', upi: '💳' };
+
       categoryGridEl.innerHTML = catalog
-        .map((cat) => {
+        .map((cat, idx) => {
+          const stepNum = String(cat.categoryNumber || idx + 1).padStart(2, '0');
           const count = (cat.lessons || []).length;
-          const ICON_MAP = { contacts: '📱', wifi: '🌐', shield: '🛡️' };
-          const resolvedIcon = ICON_MAP[cat.icon] || cat.icon || '';
-          const iconPrefix = resolvedIcon ? `${escapeHtml(resolvedIcon)} ` : '';
+          const resolvedIcon = ICON_MAP[cat.icon] || cat.icon || DEFAULT_ICONS[idx % DEFAULT_ICONS.length];
           return `
             <button
               type="button"
-              class="category-card"
+              class="category-card cat-accent-${(idx % 6) + 1}"
               data-category-id="${escapeHtml(cat.id)}"
             >
-              <span class="category-card-title">${iconPrefix}${escapeHtml(localize(cat.title))}</span>
-              <span class="category-card-desc">${escapeHtml(localize(cat.description))}</span>
-              <span class="category-card-meta">${count} lesson${count === 1 ? '' : 's'}</span>
+              <div class="cat-row-left">
+                <span class="cat-step-pill">${stepNum}</span>
+                <span class="cat-icon-box" aria-hidden="true">${escapeHtml(resolvedIcon)}</span>
+                <div class="cat-row-text">
+                  <span class="category-card-title">${escapeHtml(localize(cat.title))}</span>
+                  <span class="category-card-desc">${escapeHtml(localize(cat.description))}</span>
+                </div>
+              </div>
+              <div class="cat-row-right">
+                <span class="cat-count-badge">${count} Lesson${count === 1 ? '' : 's'}</span>
+                <span class="cat-row-arrow">Start →</span>
+              </div>
             </button>
           `;
         })
