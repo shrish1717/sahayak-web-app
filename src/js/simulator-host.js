@@ -83,21 +83,57 @@ export function registerSimulators(map) {
 /**
  * Attempts once to lazily load Member 3's simulators-device.js if available.
  */
+const TYPE_TO_LESSON_ID = {
+  'power-control': 'power-on-off',
+  'torch-control': 'torch-flashlight',
+  'dialer-contacts': 'saving-contacts',
+  'display-sound': 'brightness-volume-ringtone',
+  'camera-photos': 'camera-and-photos',
+  'alarm-reminder': 'alarms-medicine-reminders',
+  'emergency-sos': 'emergency-calls-sos',
+  'app-search': 'searching-installed-app',
+  'wallpaper-picker': 'changing-wallpaper',
+  'screen-lock': 'screen-lock-fingerprint',
+  'keypad-language': 'keypad-languages',
+  'wifi-hotspot': 'wifi-and-hotspot',
+  'play-store-safe': 'installing-app-safely',
+  'uninstall-app': 'uninstalling-unwanted-app',
+  'bluetooth-pair': 'bluetooth-pairing',
+  'safe-search': 'google-youtube-search',
+  'find-device': 'find-my-device',
+  'play-protect': 'google-play-protect',
+  'app-permissions': 'managing-app-permissions',
+  'system-updates': 'phone-and-app-updates',
+  'lock-notifications': 'hiding-lock-screen-notifications',
+  'sim-backup': 'sim-security-and-backup'
+};
+
 async function ensureDeviceSimulatorsLoaded() {
   if (deviceModuleAttempted) return;
   deviceModuleAttempted = true;
   try {
     const mod = await import('./simulators-device.js');
     const candidates =
+      (typeof window !== 'undefined' && window.Simulators) ||
       mod.DEVICE_SIMULATORS ||
       mod.SIMULATORS ||
       mod.default ||
       {};
     if (candidates && typeof candidates === 'object') {
-      registerSimulators(candidates);
+      Object.entries(candidates).forEach(([id, fn]) => {
+        if (typeof fn === 'function' && !simulatorRegistry.has(id)) {
+          registerSimulator(id, (ctx) => {
+            const lang = typeof ctx.getLanguage === 'function' ? ctx.getLanguage() : 'en';
+            return fn(ctx.viewport, { id: ctx.simulatorId }, {
+              language: lang,
+              onComplete: () => ctx.notifySuccess && ctx.notifySuccess()
+            });
+          });
+        }
+      });
     }
-  } catch {
-    // Member 3's file may not exist yet; fail gracefully without crashing Screen 3.
+  } catch (err) {
+    console.warn('Device simulators load warning:', err);
   }
 }
 
@@ -459,7 +495,10 @@ export async function mountSimulator(containerOrSelector, simulatorIdOrLesson, o
   const simulatorId =
     typeof simulatorIdOrLesson === 'string'
       ? simulatorIdOrLesson
-      : simulatorIdOrLesson?.simulatorId || simulatorIdOrLesson?.id || '';
+      : simulatorIdOrLesson?.simulatorId ||
+        simulatorIdOrLesson?.simulatorType ||
+        simulatorIdOrLesson?.id ||
+        '';
 
   if (!simulatorRegistry.has(simulatorId)) {
     await ensureDeviceSimulatorsLoaded();
@@ -622,65 +661,4 @@ export default {
   playGentleChime
 };
 
-const DEVICE_SIMULATOR_IDS = [
-  'power-on-off',
-  'torch-flashlight',
-  'saving-contacts',
-  'brightness-volume-ringtone',
-  'camera-and-photos',
-  'alarms-medicine-reminders',
-  'emergency-calls-sos',
-  'searching-installed-app',
-  'changing-wallpaper',
-  'screen-lock-fingerprint',
-  'keypad-languages',
-  'wifi-and-hotspot',
-  'installing-app-safely',
-  'uninstalling-unwanted-app',
-  'bluetooth-pairing',
-  'google-youtube-search',
-  'find-my-device',
-  'google-play-protect',
-  'managing-app-permissions',
-  'phone-and-app-updates',
-  'hiding-lock-screen-notifications',
-  'sim-security-and-backup'
-];
-
-function createHostRenderer(fixedLessonId) {
-  return function renderInHost(ctx) {
-    if (!ctx || !ctx.viewport) return;
-    const activeLang = typeof ctx.getLanguage === 'function' ? ctx.getLanguage() : getSavedLanguage('en');
-    const hostMount = document.createElement('div');
-    ctx.viewport.innerHTML = '';
-    ctx.viewport.appendChild(hostMount);
-
-    const inst = createDeviceSimulator(hostMount, {
-      lang: activeLang,
-      lessonId: fixedLessonId || ctx.simulatorId
-    });
-
-    return {
-      destroy() {
-        if (inst && typeof inst.destroy === 'function') {
-          inst.destroy();
-        }
-      }
-    };
-  };
-}
-
-export const DEVICE_SIMULATORS = DEVICE_SECURITY_LESSONS.reduce((acc, lesson) => {
-  acc[lesson.id] = createHostRenderer(lesson.id);
-  if (lesson.simulatorType && !acc[lesson.simulatorType]) {
-    acc[lesson.simulatorType] = createHostRenderer(lesson.id);
-  }
-  return acc;
-}, {});
-
-DEVICE_SIMULATOR_IDS.forEach((id) => {
-  if (!DEVICE_SIMULATORS[id]) {
-    DEVICE_SIMULATORS[id] = createHostRenderer(id);
-  }
-});
 

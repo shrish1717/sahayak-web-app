@@ -197,10 +197,10 @@
 
   function escapeHtml(str) {
     return String(str || '')
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;');
+      .replace(/&/g, '&')
+      .replace(/</g, '<')
+      .replace(/>/g, '>')
+      .replace(/"/g, '"');
   }
 
   function getActiveLang() {
@@ -291,7 +291,6 @@
     const combinedCats = [];
     const combinedLessons = [];
 
-    // Member 3 exports (flexible detection)
     const devData = global.SAHAYAK_DEVICE_SECURITY_DATA || global.DEVICE_SECURITY_DATA;
     if (devData) {
       if (Array.isArray(devData.CATEGORIES)) combinedCats.push(...devData.CATEGORIES);
@@ -303,7 +302,6 @@
       combinedLessons.push(...global.LESSONS_DEVICE_SECURITY);
     }
 
-    // Member 4 exports (verified against origin/awareness)
     const commData = global.SAHAYAK_COMM_SAFETY_DATA;
     if (commData) {
       if (Array.isArray(commData.COMM_SAFETY_CATEGORIES)) {
@@ -316,7 +314,6 @@
 
     if (combinedCats.length === 0) return null;
 
-    // Fill any missing categories from DEFAULT_CATALOG so all 6 categories remain browsable
     const mergedCats = [...combinedCats];
     DEFAULT_CATALOG.forEach((defCat) => {
       if (!mergedCats.some((c) => c.id === defCat.id || (c.categoryNumber && c.categoryNumber === defCat.categoryNumber))) {
@@ -364,6 +361,9 @@
         statusEl.textContent = 'Online';
         statusEl.className = 'status-badge';
       }
+      if (typeof global.applyLanguage === 'function') {
+        global.applyLanguage(getActiveLang());
+      }
     }
 
     let isSwReady = false;
@@ -409,6 +409,7 @@
       global.SpeechTTS.stop();
     }
   }
+
   function notifyTeamLessonHooks(category, lesson) {
     const simulatorSlot = document.getElementById('simulator-host');
     const audioSlot = document.getElementById('lesson-audio-slot');
@@ -493,7 +494,6 @@
     const printLessonBtn = document.getElementById('print-lesson-btn');
     const brandHomeLink = document.getElementById('brand-home-link');
 
-    // Safe fallback implementations if Member 1's i18n-engine.js hasn't defined them yet
     if (typeof global.renderAnchoredText !== 'function') {
       global.renderAnchoredText = formatStepHtml;
     }
@@ -522,7 +522,9 @@
       categoryGridEl.innerHTML = catalog
         .map((cat) => {
           const count = (cat.lessons || []).length;
-          const iconPrefix = cat.icon ? `${escapeHtml(cat.icon)} ` : '';
+          const ICON_MAP = { contacts: '📱', wifi: '🌐', shield: '🛡️' };
+          const resolvedIcon = ICON_MAP[cat.icon] || cat.icon || '';
+          const iconPrefix = resolvedIcon ? `${escapeHtml(resolvedIcon)} ` : '';
           return `
             <button
               type="button"
@@ -557,7 +559,7 @@
             >
               <span class="lesson-card-num">${index + 1}</span>
               <span class="lesson-card-body">
-                <span class="lesson-card-title">${escapeHtml(localize(lesson.title))}</span>
+                <span class="lesson-card-title">${formatStepHtml(lesson.title)}</span>
                 <span class="lesson-card-summary">${escapeHtml(localize(lesson.summary))}</span>
               </span>
               <span class="lesson-card-arrow" aria-hidden="true">›</span>
@@ -574,7 +576,7 @@
         return;
       }
 
-      if (lessonTitleEl) lessonTitleEl.textContent = localize(lesson.title);
+      if (lessonTitleEl) lessonTitleEl.innerHTML = formatStepHtml(lesson.title);
       if (lessonSummaryEl) lessonSummaryEl.textContent = localize(lesson.summary || '');
 
       const rawSteps = Array.isArray(lesson.steps) ? lesson.steps : localize(lesson.steps);
@@ -607,7 +609,16 @@
       }
 
       if (backToCategoryBtn) {
-        backToCategoryBtn.textContent = `Back to ${localize(category.title)}`;
+        const backPrefix = {
+          en: '← Back to',
+          hi: '← वापस जाएं:',
+          kn: '← ಹಿಂತಿರುಗಿ:',
+          mr: '← परत जा:',
+          bn: '← ফিরে যান:',
+          ta: '← திரும்புக:',
+          gu: '← પાછા જાઓ:'
+        }[getActiveLang()] || '← Back to';
+        backToCategoryBtn.textContent = `${backPrefix} ${localize(category.title)}`;
         backToCategoryBtn.setAttribute('data-category-id', category.id);
       }
 
@@ -635,16 +646,17 @@
         } else if (state.screen === 'lesson') {
           renderLessonScreen(state.categoryId, state.lessonId);
         }
+        if (typeof global.applyLanguage === 'function') {
+          global.applyLanguage(getActiveLang());
+        }
       }
     });
 
-    // Expose Member 1's expected SahayakRouter hook
     global.SahayakRouter = {
       ...router,
       goToHub: () => router.navigate('home')
     };
 
-    // Initialize Member 1 Onboarding gate if loaded
     if (global.SahayakOnboarding && typeof global.SahayakOnboarding.init === 'function') {
       global.SahayakOnboarding.init();
     } else if (global.Onboarding && typeof global.Onboarding.init === 'function') {
@@ -726,7 +738,6 @@
       });
     }
 
-    // Re-render when Member 1 switches active language
     ['app:languagechange', 'i18n:change', 'languagechange'].forEach((evtName) => {
       global.addEventListener(evtName, () => {
         if (router) router.refresh();
@@ -734,18 +745,26 @@
           activeSimController.updateLanguage(getActiveLang());
         }
         glossaryPrint.renderGlossary();
+        if (typeof global.applyLanguage === 'function') {
+          global.applyLanguage(getActiveLang());
+        }
       });
     });
 
-    // Re-sync after ES module scripts finish evaluating on window load
     global.addEventListener('load', () => {
       if (router) router.refresh();
+      if (typeof global.applyLanguage === 'function') {
+        global.applyLanguage(getActiveLang());
+      }
     });
 
     initOfflineBadge();
     router.init();
 
-    // Public integration API for Members 1, 3, and 4
+    if (typeof global.applyLanguage === 'function') {
+      global.applyLanguage(getActiveLang());
+    }
+
     global.App = {
       router,
       search: searchController,

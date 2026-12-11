@@ -1,11 +1,11 @@
 /**
- * Sahayak — Member 3 Curriculum Data
- * File: src/data/lessons-device-security.js
- * Categories:
- *   1. Phone Basics & Contacts (9 core + 2 added: Power On/Off, Torch/Flashlight = 11 lessons)
- *   2. Internet, Apps & Device Connections (5 lessons)
- *   6. Mobile Phone Security & Device Protection (6 lessons)
- * Languages: en, kn, hi, mr, bn, ta, gu
+- Sahayak — Member 3 Curriculum Data
+- File: src/data/lessons-device-security.js
+- Categories:
+-   1. Phone Basics & Contacts (9 core + 2 added: Power On/Off, Torch/Flashlight = 11 lessons)
+-   2. Internet, Apps & Device Connections (5 lessons)
+-   6. Mobile Phone Security & Device Protection (6 lessons)
+- Languages: en, kn, hi, mr, bn, ta, gu
  */
 
 export const SUPPORTED_LANGUAGES = [
@@ -56,7 +56,7 @@ export const DEVICE_SECURITY_CATEGORIES = [
   {
     id: 'phone-basics',
     categoryNumber: 1,
-    icon: 'contacts',
+    icon: '📱',
     title: L(
       'Phone Basics & Contacts',
       'ಫೋನ್ ಮೂಲಭೂತ ವಿಷಯಗಳು ಮತ್ತು ಸಂಪರ್ಕಗಳು',
@@ -80,7 +80,7 @@ export const DEVICE_SECURITY_CATEGORIES = [
     id: 'internet-apps-connections',
     categoryNumber: 2,
     legacyIds: ['internet-apps'],
-    icon: 'wifi',
+    icon: '🌐',
     title: L(
       'Internet, Apps & Device Connections',
       'ಇಂಟರ್ನೆಟ್, ಆ್ಯಪ್‌ಗಳು ಮತ್ತು ಸಂಪರ್ಕಗಳು',
@@ -103,7 +103,7 @@ export const DEVICE_SECURITY_CATEGORIES = [
   {
     id: 'phone-security',
     categoryNumber: 6,
-    icon: 'shield',
+    icon: '🛡️',
     title: L(
       'Mobile Phone Security & Device Protection',
       'ಮೊಬೈಲ್ ಫೋನ್ ಸುರಕ್ಷತೆ ಮತ್ತು ರಕ್ಷಣೆ',
@@ -144,32 +144,32 @@ export const DEVICE_SECURITY_LESSONS = [
     title: L(
       'Switching Your Phone On and Off Safely',
       'ಫೋನ್ ಅನ್ನು ಸುರಕ್ಷಿತವಾಗಿ ಆನ್ ಮತ್ತು ಆಫ್ ಮಾಡುವುದು',
-      'फ़ोन को सुरक्षित रूप से चालू और बंद करना',
-      'फोन सुरक्षितपणे सुरू आणि बंद करणे',
-      'ফোন নিরাপদে চালু ও বন্ধ করা',
-      'போனை பாதுகாப்பாக ஆன் மற்றும் ஆஃப் செய்தல்',
-      'ફોનને સુરક્ષિત રીતે ચાલુ અને બંધ કરવું'
+      'फ़ोन को सुरक्षित रूप से चालू और बंद करना  (Switching On/Off)',
+      'फोन सुरक्षितपणे सुरू आणि बंद करणे (Switching On/Off)',
+      'ফোন নিরাপদে চালু ও বন্ধ করা (Switching On/Off)',
+      'போனை பாதுகாப்பாக ஆன் மற்றும் ஆஃப் செய்தல் (Switching On/Off)',
+      'ફોનને સુરક્ષિત રીતે ચાલુ અને બંધ કરવું (Switching On/Off)'
     ),
     steps: [
       makeStep(
         1,
-        'To turn on a switched-off phone, press and hold the side power button until the screen lights up.',
-        'ಆಫ್ ಆಗಿರುವ ಫೋನ್ ಆನ್ ಮಾಡಲು, ಸ್ಕ್ರೀನ್ ಬೆಳಗುವವರೆಗೆ ಪಕ್ಕದ ಪವರ್ ಬಟನ್ ಒತ್ತಿ ಹಿಡಿಯಿರಿ.',
-        'बंद फ़ोन चालू करने के लिए स्क्रीन जलने तक साइड पावर बटन दबाए रखें।',
-        'बंद फोन सुरू करण्यासाठी स्क्रीन पेटेपर्यंत बाजूचे पॉवर बटन दाबून धरा.',
-        'ফোন চালু করতে স্ক্রিন জ্বলে ওঠা পর্যন্ত পাশের পাওয়ার বোতাম চেপে ধরে রাখুন।',
-        'ஆஃப் ஆன போனை ஆன் செய்ய, திரை ஒளிரும் வரை பக்கவாட்டு பவர் பட்டனை அழுத்திப் பிடிக்கவும்.',
-        'બંધ ફોન ચાલુ કરવા માટે સ્ક્રીન પ્રકાશિત થાય ત્યાં સુધી બાજુનું પાવર બટન દબાવી રાખો.'
+        'To turn on a switched-off phone, press and hold the side [[Power]] button until the screen lights up.',
+        'ಆಫ್ ಆಗಿರುವ ಫೋನ್ ಆನ್ ಮಾಡಲು, ಸ್ಕ್ರೀನ್ ಬೆಳಗುವವರೆಗೆ ಪಕ್ಕದ [[Power]] ಬಟನ್ ಒತ್ತಿ ಹಿಡಿಯಿರಿ.',
+        'बंद फ़ोन चालू करने के लिए स्क्रीन जलने तक साइड [[Power]] बटन दबाए रखें।',
+        'बंद फोन सुरू करण्यासाठी स्क्रीन पेटेपर्यंत बाजूचे [[Power]] बटन दाबून धरा.',
+        'ফোন চালু করতে স্ক্রিন জ্বলে ওঠা পর্যন্ত পাশের [[Power]] বোতাম চেপে ধরে রাখুন।',
+        'ஆஃப் ஆன போனை ஆன் செய்ய, திரை ஒளிரும் வரை பக்கவாட்டு [[Power]] பட்டனை அழுத்திப் பிடிக்கவும்.',
+        'બંધ ફોન ચાલુ કરવા માટે સ્ક્રીન પ્રકાશિત થાય ત્યાં સુધી બાજુનું [[Power]] બટન દબાવી રાખો.'
       ),
       makeStep(
         2,
-        'To turn off an on phone, press and hold the side power button until the power menu appears on screen.',
-        'ಆನ್ ಇರುವ ಫೋನ್ ಆಫ್ ಮಾಡಲು, ಪವರ್ ಮೆನು ಕಾಣಿಸುವವರೆಗೆ ಪವರ್ ಬಟನ್ ಒತ್ತಿ ಹಿಡಿಯಿರಿ.',
-        'चालू फ़ोन बंद करने के लिए पावर बटन तब तक दबाए रखें जब तक स्क्रीन पर पावर मेन्यू न दिखे।',
-        'सुरू फोन बंद करण्यासाठी स्क्रीनवर पॉवर मेनू दिसेपर्यंत पॉवर बटन दाबून धरा.',
-        'চালু থাকা ফোন বন্ধ করতে স্ক্রিনে পাওয়ার মেনু না আসা পর্যন্ত পাওয়ার বোতাম চেপে রাখুন।',
-        'ஆன் ஆன போனை ஆஃப் செய்ய, பவர் மெனு வரும் வரை பவர் பட்டனை அழுத்திப் பிடிக்கவும்.',
-        'ચાલુ ફોન બંધ કરવા માટે સ્ક્રીન પર પાવર મેનૂ દેખાય ત્યાં સુધી પાવર બટન દબાવી રાખો.'
+        'To turn off an on phone, press and hold the side [[Power]] button until the power menu appears on screen.',
+        'ಆನ್ ಇರುವ ಫೋನ್ ಆಫ್ ಮಾಡಲು, ಪವರ್ ಮೆನು ಕಾಣಿಸುವವರೆಗೆ [[Power]] ಬಟನ್ ಒತ್ತಿ ಹಿಡಿಯಿರಿ.',
+        'चालू फ़ोन बंद करने के लिए [[Power]] बटन तब तक दबाए रखें जब तक स्क्रीन पर पावर मेन्यू न दिखे।',
+        'सुरू फोन बंद करण्यासाठी स्क्रीनवर पॉवर मेनू दिसेपर्यंत [[Power]] बटन दाबून धरा.',
+        'চালু থাকা ফোন বন্ধ করতে স্ক্রিনে পাওয়ার মেনু না আসা পর্যন্ত [[Power]] বোতাম চেপে রাখুন।',
+        'ஆன் ஆன போனை ஆஃப் செய்ய, பவர் மெனு வரும் வரை [[Power]] பட்டனை அழுத்திப் பிடிக்கவும்.',
+        'ચાલુ ફોન બંધ કરવા માટે સ્ક્રીન પર પાવર મેનૂ દેખાય ત્યાં સુધી [[Power]] બટન દબાવી રાખો.'
       ),
       makeStep(
         3,
@@ -189,14 +189,14 @@ export const DEVICE_SECURITY_LESSONS = [
     icon: 'torch',
     simulatorType: 'torch-control',
     title: L(
-      'Using the Torch (Flashlight) in Low Light',
-      'ಕಡಿಮೆ ಬೆಳಕಿನಲ್ಲಿ ಟಾರ್ಚ್ (ಫ್ಲ್ಯಾಶ್‌ಲೈಟ್) ಬಳಸುವುದು',
-      'कम रोशनी में टॉर्च (फ़्लैशलाइट) का उपयोग',
-      'कमी उजेडात टॉर्च (फ्लॅशलाइट) वापरणे',
-      'কম আলোয় টর্চ (ফ্ল্যাশলাইট) ব্যবহার করা',
-      'குறைந்த வெளிச்சத்தில் டார்ச் (ஃப்ளாஷ்லைட்) பயன்படுத்துதல்',
-      'ઓછા અજવાળામાં ટોર્ચ (ફ્લૅશલાઇટ) વાપરવી'
-    ),
+    'Using the Torch (Flashlight) in Low Light',
+    'ಕಡಿಮೆ ಬೆಳಕಿನಲ್ಲಿ ಟಾರ್ಚ್ (Flashlight) ಬಳಸುವುದು',
+    'कम रोशनी में टॉर्च  (Flashlight)  का उपयोग',
+    'कमी उजेडात टॉर्च (Flashlight) वापरणे',
+    'কম আলোয় টর্চ (Flashlight) ব্যবহার করা',
+    'குறைந்த வெளிச்சத்தில் டார்ச் (Flashlight) பயன்படுத்துதல்',
+    'ઓછા અજવાળામાં ટોર્ચ (Flashlight) વાપરવી'
+  ),
     steps: [
       makeStep(
         1,
@@ -247,13 +247,13 @@ export const DEVICE_SECURITY_LESSONS = [
     steps: [
       makeStep(
         1,
-        'Open the Phone app and type the 10-digit mobile number on the keypad.',
-        'ಫೋನ್ ಆ್ಯಪ್ ತೆರೆದು ಕೀಪ್ಯಾಡ್‌ನಲ್ಲಿ 10 ಅಂಕಿಯ ಮೊಬೈಲ್ ನಂಬರ್ ಟೈಪ್ ಮಾಡಿ.',
-        'फ़ोन ऐप खोलें और कीपैड पर 10 अंकों का मोबाइल नंबर टाइप करें।',
-        'फोन अ‍ॅप उघडा आणि कीपॅडवर 10 अंकी मोबाइल नंबर टाइप करा.',
-        'ফোন অ্যাপ খুলে কিপ্যাডে ১০ সংখ্যার মোবাইল নম্বর লিখুন।',
-        'போன் செயலியைத் திறந்து கீபேடில் 10 இலக்க எண்ணை டைப் செய்யவும்.',
-        'ફોન એપ ખોલી કીપેડ પર 10 અંકનો મોબાઇલ નંબર ટાઇપ કરો.'
+        'Open the [[Phone]] app and type the 10-digit mobile number on the keypad.',
+        '[[Phone]] ಆ್ಯಪ್ ತೆರೆದು ಕೀಪ್ಯಾಡ್‌ನಲ್ಲಿ 10 ಅಂಕಿಯ ಮೊಬೈಲ್ ನಂಬರ್ ಟೈಪ್ ಮಾಡಿ.',
+        '[[Phone]] ऐप खोलें और कीपैड पर 10 अंकों का मोबाइल नंबर टाइप करें।',
+        '[[Phone]] अ‍ॅप उघडा आणि कीपॅडवर 10 अंकी मोबाइल नंबर टाइप करा.',
+        '[[Phone]] অ্যাপ খুলে কিপ্যাডে ১০ সংখ্যার মোবাইল নম্বর লিখুন।',
+        '[[Phone]] செயலியைத் திறந்து கீபேடில் 10 இலக்க எண்ணை டைப் செய்யவும்.',
+        '[[Phone]] એપ ખોલી કીપેડ પર 10 અંકનો મોબાઇલ નંબર ટાઇપ કરો.'
       ),
       makeStep(
         2,
@@ -284,7 +284,7 @@ export const DEVICE_SECURITY_LESSONS = [
     simulatorType: 'display-sound',
     title: L(
       'Adjusting Brightness, Volume, and Ringtone',
-      'ಬ್ರೈಟ್‌ನೆಸ್, ವಾಲ್ಯೂಮ್ ಮತ್ತು ರಿಂಗ್‌ಟೋನ್ ಸರಿಪಡಿಸುವುದು',
+      'ಬ್ರೈಟ್‌ನೆಸ್, ವಾಲ್ಯೂಮ್ ಮತ್ತು ರಿಂಗ್‌ಟೋನ್ ಸರಿಪಡಿಸುವುದು ',
       'ब्राइटनेस, वॉल्यूम और रिंगटोन ठीक करना',
       'ब्राइटनेस, व्हॉल्यूम आणि रिंगटोन बदलणे',
       'উজ্জ্বলতা, ভলিউম ও রিংটোন ঠিক করা',
@@ -304,13 +304,13 @@ export const DEVICE_SECURITY_LESSONS = [
       ),
       makeStep(
         2,
-        'Press the physical volume buttons on the side or open [[Sound & vibration]] in [[Settings]].',
-        'ಪಕ್ಕದ ವಾಲ್ಯೂಮ್ ಬಟನ್ ಒತ್ತಿ ಅಥವಾ [[Settings]] ನಲ್ಲಿ [[Sound & vibration]] ತೆರೆಯಿರಿ.',
-        'साइड के वॉल्यूम बटन दबाएँ या [[Settings]] में [[Sound & vibration]] खोलें।',
-        'बाजूचे व्हॉल्यूम बटन दाबा किंवा [[Settings]] मधील [[Sound & vibration]] उघडा.',
-        'পাশের ভলিউম বোতাম চাপুন বা [[Settings]] থেকে [[Sound & vibration]] খুলুন।',
-        'பக்கவாட்டு ஒலி பொத்தான்களை அழுத்தவும் அல்லது [[Settings]]-இல் [[Sound & vibration]] திறக்கவும்.',
-        'બાજુના વોલ્યુમ બટન દબાવો અથવા [[Settings]] માં [[Sound & vibration]] ખોલો.'
+        'Press the physical [[Volume]] buttons on the side or open [[Sound & vibration]] in [[Settings]].',
+        'ಪಕ್ಕದ [[Volume]] ಬಟನ್ ಒತ್ತಿ ಅಥವಾ [[Settings]] ನಲ್ಲಿ [[Sound & vibration]] ತೆರೆಯಿರಿ.',
+        'साइड के [[Volume]] बटन दबाएँ या [[Settings]] में [[Sound & vibration]] खोलें।',
+        'बाजूचे [[Volume]] बटन दाबा किंवा [[Settings]] मधील [[Sound & vibration]] उघडा.',
+        'পাশের [[Volume]] বোতাম চাপুন বা [[Settings]] থেকে [[Sound & vibration]] খুলুন।',
+        'பக்கவாட்டு [[Volume]] பொத்தான்களை அழுத்தவும் அல்லது [[Settings]]-இல் [[Sound & vibration]] திறக்கவும்.',
+        'બાજુના [[Volume]] બટન દબાવો અથવા [[Settings]] માં [[Sound & vibration]] ખોલો.'
       ),
       makeStep(
         3,
@@ -448,7 +448,7 @@ export const DEVICE_SECURITY_LESSONS = [
         'Dial [[112]] for India’s unified emergency helpline (police, ambulance, fire).',
         'ಭಾರತದ ತುರ್ತು ಸಹಾಯವಾಣಿಗೆ (ಪೊಲೀಸ್, ಆಂಬ್ಯುಲೆನ್ಸ್, ಅಗ್ನಿಶಾಮಕ) [[112]] ಡಯಲ್ ಮಾಡಿ.',
         'भारत की आपातकालीन हेल्पलाइन (पुलिस, एम्बुलेंस, दमकल) के लिए [[112]] डायल करें।',
-        'भारताच्या आपत्कालीन मदतीसाठी (पोलिस, रुग्णवाहिका, अग्निशमन) [[११२]] डायल करा.',
+        'भारताच्या आपत्कालीन मदतीसाठी (पोलिस, रुग्णवाहिका, अग्निशमन) [[112]] डायल करा.',
         'ভারতের জরুরি সহায়তার (পুলিশ, অ্যাম্বুলেন্স, দমকল) জন্য [[112]] ডায়াল করুন।',
         'இந்திய அவசர உதவிக்கு (காவல், ஆம்புலன்ஸ், தீயணைப்பு) [[112]] டயல் செய்யவும்.',
         'ભારતની ઇમરજન્સી હેલ્પલાઇન (પોલીસ, એમ્બ્યુલન્સ, ફાયર) માટે [[112]] ડાયલ કરો.'
@@ -636,7 +636,7 @@ export const DEVICE_SECURITY_LESSONS = [
         'Tap [[On-screen keyboard]] or [[Gboard]], then select [[Languages]] and tap [[Add keyboard]].',
         '[[On-screen keyboard]] ಅಥವಾ [[Gboard]] ಒತ್ತಿ, [[Languages]] ಆರಿಸಿ [[Add keyboard]] ಟ್ಯಾಪ್ ಮಾಡಿ.',
         '[[On-screen keyboard]] या [[Gboard]] दबाएँ, फिर [[Languages]] चुनकर [[Add keyboard]] टैप करें।',
-        '[[On-screen keyboard]] किंवा [[Gboard]] दाबा, नंतर [[Languages]] निवडून [[Add keyboard]] टॅप करा।',
+        '[[On-screen keyboard]] किंवा [[Gboard]] दाबा, नंतर [[Languages]] निवडून [[Add keyboard]] टॅप करा.',
         '[[On-screen keyboard]] বা [[Gboard]] চাপুন, তারপর [[Languages]] বেছে [[Add keyboard]] ট্যাপ করুন।',
         '[[On-screen keyboard]] அல்லது [[Gboard]] தட்டி, [[Languages]] தேர்ந்தெடுத்து [[Add keyboard]] தட்டவும்.',
         '[[On-screen keyboard]] અથવા [[Gboard]] દબાવી, [[Languages]] પસંદ કરી [[Add keyboard]] ટૅપ કરો.'
@@ -697,7 +697,7 @@ export const DEVICE_SECURITY_LESSONS = [
         'To share internet with a tablet or family phone, open [[Hotspot & tethering]] and turn on [[Wi-Fi hotspot]].',
         'ಟ್ಯಾಬ್ಲೆಟ್ ಅಥವಾ ಮನೆಯ ಫೋನ್‌ಗೆ ಇಂಟರ್ನೆಟ್ ಹಂಚಲು [[Hotspot & tethering]] ನಲ್ಲಿ [[Wi-Fi hotspot]] ಆನ್ ಮಾಡಿ.',
         'परिवार के फ़ोन या टैबलेट को इंटरनेट देने के लिए [[Hotspot & tethering]] में [[Wi-Fi hotspot]] चालू करें।',
-        'इतर डिव्हाइसला इंटरनेट देण्यासाठी [[Hotspot & tethering]] मधील [[Wi-Fi hotspot]] सुरू करा.',
+        'इतर डिव्हाइसला इंटरनेट देण्यासाठी [[Hotspot & tethering]] मधील [[Wi-Fi hotspot]] सुरू करा।',
         'অন্য ফোনে ইন্টারনেট দিতে [[Hotspot & tethering]]-এ গিয়ে [[Wi-Fi hotspot]] চালু করুন।',
         'மற்ற சாதனத்திற்கு இணையம் தர [[Hotspot & tethering]]-இல் [[Wi-Fi hotspot]] ஆன் செய்யவும்.',
         'અન્ય ફોનને ઇન્ટરનેટ આપવા [[Hotspot & tethering]] માં [[Wi-Fi hotspot]] ચાલુ કરો.'
@@ -815,13 +815,13 @@ export const DEVICE_SECURITY_LESSONS = [
     steps: [
       makeStep(
         1,
-        'Turn on your Bluetooth speaker or earphones so they are ready to pair.',
-        'ಬ್ಲೂಟೂತ್ ಸ್ಪೀಕರ್ ಅಥವಾ ಇಯರ್‌ಫೋನ್ ಆನ್ ಮಾಡಿ—ಅದು ಸಂಪರ್ಕಕ್ಕೆ ಸಿದ್ಧವಾಗುತ್ತದೆ.',
-        'अपने ब्लूटूथ स्पीकर या ईयरफ़ोन को चालू करें ताकि वह जुड़ने के लिए तैयार हो जाए।',
-        'तुमचा ब्लूटूथ स्पीकर किंवा इअरफोन सुरू करा जेणेकरून तो जोडण्यासाठी तयार होईल।',
-        'আপনার ব্লুটুথ স্পিকার বা ইয়ারফোন চালু করুন যাতে যুক্ত হতে প্রস্তুত থাকে।',
-        'உங்கள் புளூடூத் ஸ்பீக்கர் அல்லது இயர்போனை ஆன் செய்யவும்.',
-        'તમારું બ્લૂટૂથ સ્પીકર અથવા ઇયરફોન ચાલુ કરો જેથી જોડાવા તૈયાર થાય.'
+        'Turn on your [[Bluetooth]] speaker or earphones so they are ready to pair.',
+        '[[Bluetooth]] ಸ್ಪೀಕರ್ ಅಥವಾ ಇಯರ್‌ಫೋನ್ ಆನ್ ಮಾಡಿ—ಅದು ಸಂಪರ್ಕಕ್ಕೆ ಸಿದ್ಧವಾಗುತ್ತದೆ.',
+        'अपने [[Bluetooth]] स्पीकर या ईयरफ़ोन को चालू करें ताकि वह जुड़ने के लिए तैयार हो जाए।',
+        'तुमचा [[Bluetooth]] स्पीकर किंवा इअरफोन सुरू करा जेणेकरून तो जोडण्यासाठी तयार होईल।',
+        'আপনার [[Bluetooth]] স্পিকার বা ইয়ারফোন চালু করুন যাতে যুক্ত হতে প্রস্তুত থাকে।',
+        'உங்கள் [[Bluetooth]] ஸ்பீக்கர் அல்லது இயர்போனை ஆன் செய்யவும்.',
+        'તમારું [[Bluetooth]] સ્પીકર અથવા ઇયરફોન ચાલુ કરો જેથી જોડાવા તૈયાર થાય.'
       ),
       makeStep(
         2,
@@ -903,12 +903,12 @@ export const DEVICE_SECURITY_LESSONS = [
     simulatorType: 'find-device',
     title: L(
       'Turning On Find My Device in Case Your Phone Is Misplaced',
-      'ಫೋನ್ ಕಳೆದುಹೋದರೆ ಫೈಂಡ್ ಮೈ ಡಿವೈಸ್ ಆನ್ ಮಾಡುವುದು',
-      'फ़ोन खो जाने पर Find My Device चालू रखना',
-      'फोन हरवल्यास Find My Device सुरू ठेवणे',
-      'ফোন হারিয়ে গেলে Find My Device চালু রাখা',
-      'தொலைபேசி தொலைந்தால் Find My Device-ஐ ஆன் செய்தல்',
-      'ફોન ખોવાઈ જાય તો Find My Device ચાલુ રાખવું'
+      'ಫೋನ್ ಕಳೆದುಹೋದರೆ  Find My Device  ಆನ್ ಮಾಡುವುದು',
+      'फ़ोन खो जाने पर  Find My Device  चालू रखना',
+      'फोन हरवल्यास  Find My Device  सुरू ठेवणे',
+      'ফোন হারিয়ে গেলে  Find My Device চালু রাখা',
+      'தொலைபேசி தொலைந்தால்  Find My Device-ஐ ஆன் செய்தல்',
+      'ફોન ખોવાઈ જાય તો  Find My Device ચાલુ રાખવું'
     ),
     steps: [
       makeStep(
@@ -950,7 +950,7 @@ export const DEVICE_SECURITY_LESSONS = [
     simulatorType: 'play-protect',
     title: L(
       'Checking Google Play Protect for Virus Safety',
-      'ವೈರಸ್ ಸುರಕ್ಷತೆಗಾಗಿ ಗೂಗಲ್ ಪ್ಲೇ ಪ್ರೊಟೆಕ್ಟ್ ಪರಿಶೀಲಿಸುವುದು',
+      'ವೈರಸ್ ಸುರಕ್ಷತೆಗಾಗಿ Google Play Protect ಪರಿಶೀಲಿಸುವುದು',
       'वायरस सुरक्षा के लिए Google Play Protect जाँचना',
       'व्हायरस सुरक्षेसाठी Google Play Protect तपासणे',
       'ভাইরাস সুরক্ষার জন্য Google Play Protect পরীক্ষা করা',
@@ -995,14 +995,14 @@ export const DEVICE_SECURITY_LESSONS = [
     categoryId: 'phone-security',
     icon: 'permissions',
     simulatorType: 'app-permissions',
-    title: L(
+   title: L(
       'Managing App Permissions (Camera, Mic, Location)',
-      'ಆ್ಯಪ್ ಅನುಮತಿಗಳನ್ನು ನಿಯಂತ್ರಿಸುವುದು (ಕ್ಯಾಮೆರಾ, ಮೈಕ್, ಸ್ಥಳ)',
-      'ऐप अनुमतियाँ (कैमरा, माइक, लोकेशन) नियंत्रित करना',
-      'अ‍ॅप परवानग्या (कॅमेरा, माइक, लोकेशन) नियंत्रित करणे',
-      'অ্যাপের অনুমতি (ক্যামেরা, মাইক, লোকেশন) নিয়ন্ত্রণ করা',
-      'செயலி அனுமதிகளைக் கட்டுப்படுத்துதல் (கேமரா, மைக், இடம்)',
-      'એપ પરવાનગીઓ (કેમેરા, માઇક, લોકેશન) નિયંત્રિત કરવી'
+      'ಆ್ಯಪ್ ಅನುಮತಿಗಳನ್ನು ನಿಯಂತ್ರಿಸುವುದು (Camera, Mic, Location)',
+      'ऐप अनुमतियाँ (Camera, Mic, Location) नियंत्रित करना',
+      'अ‍ॅप परवानग्या (Camera, Mic, Location) नियंत्रित करणे',
+      'অ্যাপের অনুমতি (Camera, Mic, Location) নিয়ন্ত্রণ করা',
+      'செயலி அனுமதிகளைக் கட்டுப்படுத்துதல் (Camera, Mic, Location)',
+      'એપ પરવાનગીઓ (Camera, Mic, Location) નિયંત્રિત કરવી'
     ),
     steps: [
       makeStep(
@@ -1054,13 +1054,13 @@ export const DEVICE_SECURITY_LESSONS = [
     steps: [
       makeStep(
         1,
-        'Connect to Wi-Fi and ensure your battery has enough charge before starting an update.',
-        'ಅಪ್‌ಡೇಟ್ ಮಾಡುವ ಮೊದಲು ವೈ-ಫೈಗೆ ಸಂಪರ್ಕಿಸಿ ಮತ್ತು ಬ್ಯಾಟರಿಯಲ್ಲಿ ಸಾಕಷ್ಟು ಚಾರ್ಜ್ ಇರಲಿ.',
-        'अपडेट शुरू करने से पहले वाई-फ़ाई से जुड़ें और फ़ोन में पर्याप्त बैटरी रखें।',
-        'अपडेट करण्यापूर्वी वाय-फाय जोडा आणि फोनमध्ये पुरेशी बॅटरी ठेवा।',
-        'আপডেট করার আগে ওয়াই-ফাই সংযোগ দিন এবং ফোনে পর্যাপ্ত চার্জ রাখুন।',
-        'அப்டேட் செய்வதற்கு முன் வை-பை இணைத்துப் போதுமான பேட்டரி இருக்குமாறு பார்த்துக் கொள்ளவும்.',
-        'અપડેટ કરતા પહેલાં વાઇ-ફાઇ સાથે જોડાઓ અને પૂરતી બેટરી રાખો.'
+        'Connect to [[Wi-Fi]] and ensure your battery has enough charge before starting an update.',
+        'ಅಪ್‌ಡೇಟ್ ಮಾಡುವ ಮೊದಲು [[Wi-Fi]] ಗೆ ಸಂಪರ್ಕಿಸಿ ಮತ್ತು ಬ್ಯಾಟರಿಯಲ್ಲಿ ಸಾಕಷ್ಟು ಚಾರ್ಜ್ ಇರಲಿ.',
+        'अपडेट शुरू करने से पहले [[Wi-Fi]] से जुड़ें और फ़ोन में पर्याप्त बैटरी रखें।',
+        'अपडेट करण्यापूर्वी [[Wi-Fi]] जोडा आणि फोनमध्ये पुरेशी बॅटरी ठेवा।',
+        'আপডেট করার আগে [[Wi-Fi]] সংযোগ দিন এবং ফোনে পর্যাপ্ত চার্জ রাখুন।',
+        'அப்டேட் செய்வதற்கு முன் [[Wi-Fi]] இணைத்துப் போதுமான பேட்டரி இருக்குமாறு பார்த்துக் கொள்ளவும்.',
+        'અપડેટ કરતા પહેલાં [[Wi-Fi]] સાથે જોડાઓ અને પૂરતી બેટરી રાખો.'
       ),
       makeStep(
         2,

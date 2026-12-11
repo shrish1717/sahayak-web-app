@@ -1,5 +1,5 @@
 /* Member 2 — Offline Service Worker Caching (Team-Wide Asset Precache) */
-const CACHE_VERSION = 'v2';
+const CACHE_VERSION = 'v3';
 const CACHE_NAME = `phone-helper-cache-${CACHE_VERSION}`;
 
 const CORE_ASSETS = [
@@ -47,7 +47,7 @@ self.addEventListener('install', (event) => {
         CORE_ASSETS.map(async (assetUrl) => {
           try {
             const response = await fetch(assetUrl, { cache: 'reload' });
-            if (response && response.ok) {
+            if (response && response.status === 200) {
               await cache.put(assetUrl, response);
             }
           } catch (_err) {
@@ -92,7 +92,7 @@ self.addEventListener('fetch', (event) => {
     event.respondWith(
       fetch(request)
         .then((networkResponse) => {
-          if (networkResponse && networkResponse.ok) {
+          if (networkResponse && networkResponse.status === 200) {
             const copy = networkResponse.clone();
             caches.open(CACHE_NAME).then((cache) => cache.put('./index.html', copy));
           }
@@ -114,7 +114,7 @@ self.addEventListener('fetch', (event) => {
     caches.match(request, { ignoreSearch: false }).then((cachedResponse) => {
       const networkFetch = fetch(request)
         .then((networkResponse) => {
-          if (networkResponse && networkResponse.ok && networkResponse.type === 'basic') {
+          if (networkResponse && networkResponse.status === 200 && networkResponse.type === 'basic') {
             const copy = networkResponse.clone();
             caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
           }

@@ -1,1050 +1,763 @@
-/**
- * Sahayak — Member 3 Safe Sandbox Simulators
- * File: src/js/simulators-device.js
- */
+(function (global) {
+  'use strict';
 
-import {
-  DEVICE_SECURITY_LESSONS,
-  SMARTPHONE_ICONS
-} from '../data/lessons-device-security.js';
-
-const CHIME_AUDIO_PATH = 'src/assets/audio/chime.mp3';
-
-const ICON_PLACEMENTS = {
-  'power-on-off': {
-    zone: 'side-button',
-    label: {
-      en: 'Where to look: Physical side Power button',
-      kn: 'ಎಲ್ಲಿ ನೋಡಬೇಕು: ಫೋನ್ ಬದಿಯ Power ಬಟನ್',
-      hi: 'कहाँ देखें: फ़ोन के किनारे का Power बटन',
-      mr: 'कुठे पहावे: फोनच्या बाजूचे Power बटण',
-      bn: 'কোথায় দেখবেন: ফোনের পাশের Power বোতাম',
-      ta: 'எங்கே பார்க்க வேண்டும்: போனின் பக்கவாட்டு Power பொத்தான்',
-      gu: 'ક્યાં જોશો: ફોનની બાજુનું Power બટન'
+  const UI_STRINGS = {
+    en: {
+      badge: 'Interactive Practice',
+      reset: '↻ Practice Again',
+      stepPrefix: 'Step',
+      wrongHint: 'Gentle hint: Follow the highlighted blue action first.',
+      completedTitle: 'Great job! Practice Completed',
+      completedBody: 'You completed every step safely. You can now try this on your own phone.'
+    },
+    hi: {
+      badge: 'अभ्यास करें',
+      reset: '↻ फिर से अभ्यास करें',
+      stepPrefix: 'चरण',
+      wrongHint: 'सुझाव: पहले नीले रंग के बटन को दबाएँ।',
+      completedTitle: 'शाबाश! अभ्यास पूरा हुआ',
+      completedBody: 'आपने सभी चरण सुरक्षित रूप से पूरे कर लिए हैं। अब आप अपने फ़ोन पर यह कर सकते हैं।'
+    },
+    kn: {
+      badge: 'ಅಭ್ಯಾಸ ಮಾಡಿ',
+      reset: '↻ ಮತ್ತೆ ಅಭ್ಯಾಸ ಮಾಡಿ',
+      stepPrefix: 'ಹಂತ',
+      wrongHint: 'ಸಲಹೆ: ಮೊದಲು ನೀಲಿ ಬಣ್ಣದ ಬಟನ್ ಒತ್ತಿರಿ.',
+      completedTitle: 'ಅಭಿನಂದನೆಗಳು! ಅಭ್ಯಾಸ ಪೂರ್ಣಗೊಂಡಿದೆ',
+      completedBody: 'ನೀವು ಎಲ್ಲಾ ಹಂತಗಳನ್ನು ಸುರಕ್ಷಿತವಾಗಿ ಪೂರ್ಣಗೊಳಿಸಿದ್ದೀರಿ.'
+    },
+    mr: {
+      badge: 'सराव करा',
+      reset: '↻ पुन्हा सराव करा',
+      stepPrefix: 'पायरी',
+      wrongHint: 'सूचना: आधी निळ्या रंगाचे बटण दाबा.',
+      completedTitle: 'छान! सराव पूर्ण झाला',
+      completedBody: 'तुम्ही सर्व पायऱ्या सुरक्षितपणे पूर्ण केल्या आहेत.'
+    },
+    bn: {
+      badge: 'অনুশীলন করুন',
+      reset: '↻ আবার অনুশীলন করুন',
+      stepPrefix: 'ধাপ',
+      wrongHint: 'পরামর্শ: আগে নীল রঙের বোতামটি চাপুন।',
+      completedTitle: 'দারুণ! অনুশীলন সম্পূর্ণ হয়েছে',
+      completedBody: 'আপনি নিরাপদে সব ধাপ সম্পন্ন করেছেন।'
+    },
+    ta: {
+      badge: 'பயிற்சி செய்க',
+      reset: '↻ மீண்டும் பயிற்சி செய்க',
+      stepPrefix: 'படி',
+      wrongHint: 'குறிப்பு: முதலில் நீல நிறப் பொத்தானைத் தட்டவும்.',
+      completedTitle: 'நன்று! பயிற்சி முடிந்தது',
+      completedBody: 'அனைத்து படிகளையும் பாதுகாப்பாகச் செய்து முடித்துவிட்டீர்கள்.'
+    },
+    gu: {
+      badge: 'પ્રેક્ટિસ કરો',
+      reset: '↻ ફરીથી પ્રેક્ટિસ કરો',
+      stepPrefix: 'પગલું',
+      wrongHint: 'સૂચન: પહેલા વાદળી રંગનું બટન દબાવો.',
+      completedTitle: 'ખૂબ સરસ! પ્રેક્ટિસ પૂર્ણ થઈ',
+      completedBody: 'તમે બધા પગલાં સુરક્ષિત રીતે પૂર્ણ કર્યા છે.'
     }
-  },
-  'torch-flashlight': {
-    zone: 'quick-settings-top',
-    label: {
-      en: 'Where to look: Swipe down from top → Quick Settings Torch',
-      kn: 'ಎಲ್ಲಿ ನೋಡಬೇಕು: ಮೇಲಿನಿಂದ ಕೆಳಗೆ ಸ್ವೈಪ್ → Quick Settings Torch',
-      hi: 'कहाँ देखें: ऊपर से नीचे स्वाइप करें → Quick Settings टॉर्च',
-      mr: 'कुठे पहावे: वरून खाली स्वाइप करा → Quick Settings टॉर्च',
-      bn: 'কোথায় দেখবেন: ওপর থেকে নিচে সোয়াইপ → Quick Settings টর্চ',
-      ta: 'எங்கே பார்க்க வேண்டும்: மேலிருந்து கீழே ஸ்வைப் → Quick Settings டார்ச்',
-      gu: 'ક્યાં જોશો: ઉપરથી નીચે સ્વાઇપ કરો → Quick Settings ટોર્ચ'
-    }
-  },
-  'saving-contacts': {
-    zone: 'home-screen',
-    label: {
-      en: 'Where to look: Home screen Phone / Contacts app',
-      kn: 'ಎಲ್ಲಿ ನೋಡಬೇಕು: ಹೋಮ್ ಸ್ಕ್ರೀನ್ Phone / Contacts ಆ್ಯಪ್',
-      hi: 'कहाँ देखें: होम स्क्रीन पर Phone / Contacts ऐप',
-      mr: 'कुठे पहावे: होम स्क्रीनवरील Phone / Contacts अ‍ॅप',
-      bn: 'কোথায় দেখবেন: হোম স্ক্রিনের Phone / Contacts অ্যাপ',
-      ta: 'எங்கே பார்க்க வேண்டும்: முகப்புத் திரையில் Phone / Contacts செயலி',
-      gu: 'ક્યાં જોશો: હોમ સ્ક્રીન પર Phone / Contacts એપ'
-    }
-  },
-  'brightness-volume-ringtone': {
-    zone: 'settings-list',
-    label: {
-      en: 'Where to look: Side volume keys or Settings → Display / Sound',
-      kn: 'ಎಲ್ಲಿ ನೋಡಬೇಕು: ಬದಿಯ ವಾಲ್ಯೂಮ್ ಕೀ ಅಥವಾ Settings → Display / Sound',
-      hi: 'कहाँ देखें: साइड वॉल्यूम बटन या Settings → Display / Sound',
-      mr: 'कुठे पहावे: बाजूची व्हॉल्यूम बटणे किंवा Settings → Display / Sound',
-      bn: 'কোথায় দেখবেন: পাশের ভলিউম বোতাম বা Settings → Display / Sound',
-      ta: 'எங்கே பார்க்க வேண்டும்: பக்கவாட்டு ஒலி பொத்தான் அல்லது Settings → Display / Sound',
-      gu: 'ક્યાં જોશો: બાજુના વોલ્યુમ બટન અથવા Settings → Display / Sound'
-    }
-  },
-  'camera-and-photos': {
-    zone: 'home-screen',
-    label: {
-      en: 'Where to look: Home screen Camera & Photos/Gallery',
-      kn: 'ಎಲ್ಲಿ ನೋಡಬೇಕು: ಹೋಮ್ ಸ್ಕ್ರೀನ್ Camera ಮತ್ತು Photos/Gallery',
-      hi: 'कहाँ देखें: होम स्क्रीन पर Camera और Photos/Gallery',
-      mr: 'कुठे पहावे: होम स्क्रीनवरील Camera आणि Photos/Gallery',
-      bn: 'কোথায় দেখবেন: হোম স্ক্রিনের Camera ও Photos/Gallery',
-      ta: 'எங்கே பார்க்க வேண்டும்: முகப்புத் திரையில் Camera மற்றும் Photos/Gallery',
-      gu: 'ક્યાં જોશો: હોમ સ્ક્રીન પર Camera અને Photos/Gallery'
-    }
-  },
-  'alarms-medicine-reminders': {
-    zone: 'home-screen',
-    label: {
-      en: 'Where to look: Clock app → Alarm tab',
-      kn: 'ಎಲ್ಲಿ ನೋಡಬೇಕು: Clock ಆ್ಯಪ್ → Alarm ಟ್ಯಾಬ್',
-      hi: 'कहाँ देखें: Clock ऐप → Alarm टैब',
-      mr: 'कुठे पहावे: Clock अ‍ॅप → Alarm टॅब',
-      bn: 'কোথায় দেখবেন: Clock অ্যাপ → Alarm ট্যাব',
-      ta: 'எங்கே பார்க்க வேண்டும்: Clock செயலி → Alarm தாவல்',
-      gu: 'ક્યાં જોશો: Clock એપ → Alarm ટેબ'
-    }
-  },
-  'emergency-calls-sos': {
-    zone: 'lock-screen-bottom',
-    label: {
-      en: 'Where to look: Bottom of Lock Screen → Emergency / 112',
-      kn: 'ಎಲ್ಲಿ ನೋಡಬೇಕು: ಲಾಕ್ ಸ್ಕ್ರೀನ್ ಕೆಳಭಾಗ → Emergency / 112',
-      hi: 'कहाँ देखें: लॉक स्क्रीन के नीचे → Emergency / 112',
-      mr: 'कुठे पहावे: लॉक स्क्रीनच्या खाली → Emergency / 112',
-      bn: 'কোথায় দেখবেন: লক স্ক্রিনের নিচে → Emergency / 112',
-      ta: 'எங்கே பார்க்க வேண்டும்: பூட்டுத் திரையின் கீழே → Emergency / 112',
-      gu: 'ક્યાં જોશો: લૉક સ્ક્રીનના તળિયે → Emergency / 112'
-    }
-  },
-  'searching-installed-app': {
-    zone: 'app-drawer-top',
-    label: {
-      en: 'Where to look: Swipe up → Search bar at top of all apps',
-      kn: 'ಎಲ್ಲಿ ನೋಡಬೇಕು: ಮೇಲಕ್ಕೆ ಸ್ವೈಪ್ → ಆ್ಯಪ್ ಪಟ್ಟಿಯ ಮೇಲಿರುವ Search ಬಾರ್',
-      hi: 'कहाँ देखें: ऊपर स्वाइप करें → ऐप सूची के ऊपर Search बार',
-      mr: 'कुठे पहावे: वर स्वाइप करा → अ‍ॅप यादीच्या वर Search बार',
-      bn: 'কোথায় দেখবেন: ওপরে সোয়াইপ → অ্যাপ তালিকার ওপরে Search বার',
-      ta: 'எங்கே பார்க்க வேண்டும்: மேலே ஸ்வைப் → செயலி பட்டியலின் மேலே Search பட்டி',
-      gu: 'ક્યાં જોશો: ઉપર સ્વાઇપ કરો → એપ યાદીની ટોચ પર Search બાર'
-    }
-  },
-  'changing-wallpaper': {
-    zone: 'settings-list',
-    label: {
-      en: 'Where to look: Hold empty home space or Settings → Wallpaper',
-      kn: 'ಎಲ್ಲಿ ನೋಡಬೇಕು: ಹೋಮ್ ಸ್ಕ್ರೀನ್ ಖಾಲಿ ಜಾಗ ಅಥವಾ Settings → Wallpaper',
-      hi: 'कहाँ देखें: खाली होम स्क्रीन दबाएँ या Settings → Wallpaper',
-      mr: 'कुठे पहावे: रिकामी होम स्क्रीन दाबा किंवा Settings → Wallpaper',
-      bn: 'কোথায় দেখবেন: ফাঁকা হোম স্ক্রিন চেপে ধরুন বা Settings → Wallpaper',
-      ta: 'எங்கே பார்க்க வேண்டும்: காலி முகப்புத் திரை அல்லது Settings → Wallpaper',
-      gu: 'ક્યાં જોશો: ખાલી હોમ સ્ક્રીન દબાવી રાખો અથવા Settings → Wallpaper'
-    }
-  },
-  'screen-lock-fingerprint': {
-    zone: 'settings-list',
-    label: {
-      en: 'Where to look: Settings → Security / Lock screen → Screen lock',
-      kn: 'ಎಲ್ಲಿ ನೋಡಬೇಕು: Settings → Security / Lock screen → Screen lock',
-      hi: 'कहाँ देखें: Settings → Security / Lock screen → Screen lock',
-      mr: 'कुठे पहावे: Settings → Security / Lock screen → Screen lock',
-      bn: 'কোথায় দেখবেন: Settings → Security / Lock screen → Screen lock',
-      ta: 'எங்கே பார்க்க வேண்டும்: Settings → Security / Lock screen → Screen lock',
-      gu: 'ક્યાં જોશો: Settings → Security / Lock screen → Screen lock'
-    }
-  },
-  'keypad-languages': {
-    zone: 'settings-list',
-    label: {
-      en: 'Where to look: Settings → System → Languages & input',
-      kn: 'ಎಲ್ಲಿ ನೋಡಬೇಕು: Settings → System → Languages & input',
-      hi: 'कहाँ देखें: Settings → System → Languages & input',
-      mr: 'कुठे पहावे: Settings → System → Languages & input',
-      bn: 'কোথায় দেখবেন: Settings → System → Languages & input',
-      ta: 'எங்கே பார்க்க வேண்டும்: Settings → System → Languages & input',
-      gu: 'ક્યાં જોશો: Settings → System → Languages & input'
-    }
-  },
-  'wifi-and-hotspot': {
-    zone: 'quick-settings-top',
-    label: {
-      en: 'Where to look: Quick Settings or Settings → Network & internet',
-      kn: 'ಎಲ್ಲಿ ನೋಡಬೇಕು: Quick Settings ಅಥವಾ Settings → Network & internet',
-      hi: 'कहाँ देखें: Quick Settings या Settings → Network & internet',
-      mr: 'कुठे पहावे: Quick Settings किंवा Settings → Network & internet',
-      bn: 'কোথায় দেখবেন: Quick Settings বা Settings → Network & internet',
-      ta: 'எங்கே பார்க்க வேண்டும்: Quick Settings அல்லது Settings → Network & internet',
-      gu: 'ક્યાં જોશો: Quick Settings અથવા Settings → Network & internet'
-    }
-  },
-  'installing-app-safely': {
-    zone: 'play-store-profile',
-    label: {
-      en: 'Where to look: Google Play Store → Top Search bar',
-      kn: 'ಎಲ್ಲಿ ನೋಡಬೇಕು: Google Play Store → ಮೇಲಿನ Search ಬಾರ್',
-      hi: 'कहाँ देखें: Google Play Store → ऊपर Search बार',
-      mr: 'कुठे पहावे: Google Play Store → वर Search बार',
-      bn: 'কোথায় দেখবেন: Google Play Store → ওপরের Search বার',
-      ta: 'எங்கே பார்க்க வேண்டும்: Google Play Store → மேலே Search பட்டி',
-      gu: 'ક્યાં જોશો: Google Play Store → ઉપર Search બાર'
-    }
-  },
-  'uninstalling-unwanted-app': {
-    zone: 'app-drawer-top',
-    label: {
-      en: 'Where to look: Long-press app icon on Home / App list',
-      kn: 'ಎಲ್ಲಿ ನೋಡಬೇಕು: ಹೋಮ್ / ಆ್ಯಪ್ ಪಟ್ಟಿಯಲ್ಲಿ ಆ್ಯಪ್ ಐಕಾನ್ ಒತ್ತಿ ಹಿಡಿಯಿರಿ',
-      hi: 'कहाँ देखें: होम / ऐप सूची में ऐप आइकन दबाए रखें',
-      mr: 'कुठे पहावे: होम / अ‍ॅप यादीत अ‍ॅप आयकॉन दाबून धरा',
-      bn: 'কোথায় দেখবেন: হোম / অ্যাপ তালিকায় অ্যাপ আইকন চেপে ধরুন',
-      ta: 'எங்கே பார்க்க வேண்டும்: முகப்பு / செயலி பட்டியலில் ஐகானை அழுத்தவும்',
-      gu: 'ક્યાં જોશો: હોમ / એપ યાદીમાં એપ આઇકન દબાવી રાખો'
-    }
-  },
-  'bluetooth-pairing': {
-    zone: 'settings-list',
-    label: {
-      en: 'Where to look: Settings → Connected devices / Bluetooth',
-      kn: 'ಎಲ್ಲಿ ನೋಡಬೇಕು: Settings → Connected devices / Bluetooth',
-      hi: 'कहाँ देखें: Settings → Connected devices / Bluetooth',
-      mr: 'कुठे पहावे: Settings → Connected devices / Bluetooth',
-      bn: 'কোথায় দেখবেন: Settings → Connected devices / Bluetooth',
-      ta: 'எங்கே பார்க்க வேண்டும்: Settings → Connected devices / Bluetooth',
-      gu: 'ક્યાં જોશો: Settings → Connected devices / Bluetooth'
-    }
-  },
-  'google-youtube-search': {
-    zone: 'app-drawer-top',
-    label: {
-      en: 'Where to look: Google or YouTube → Top Search / Mic icon',
-      kn: 'ಎಲ್ಲಿ ನೋಡಬೇಕು: Google ಅಥವಾ YouTube → ಮೇಲಿನ Search / Mic ಐಕಾನ್',
-      hi: 'कहाँ देखें: Google या YouTube → ऊपर Search / Mic आइकन',
-      mr: 'कुठे पहावे: Google किंवा YouTube → वर Search / Mic आयकॉन',
-      bn: 'কোথায় দেখবেন: Google বা YouTube → ওপরের Search / Mic আইকন',
-      ta: 'எங்கே பார்க்க வேண்டும்: Google அல்லது YouTube → மேலே Search / Mic ஐகான்',
-      gu: 'ક્યાં જોશો: Google અથવા YouTube → ઉપર Search / Mic આઇકન'
-    }
-  },
-  'find-my-device': {
-    zone: 'settings-list',
-    label: {
-      en: 'Where to look: Settings → Security / Google → Find My Device',
-      kn: 'ಎಲ್ಲಿ ನೋಡಬೇಕು: Settings → Security / Google → Find My Device',
-      hi: 'कहाँ देखें: Settings → Security / Google → Find My Device',
-      mr: 'कुठे पहावे: Settings → Security / Google → Find My Device',
-      bn: 'কোথায় দেখবেন: Settings → Security / Google → Find My Device',
-      ta: 'எங்கே பார்க்க வேண்டும்: Settings → Security / Google → Find My Device',
-      gu: 'ક્યાં જોશો: Settings → Security / Google → Find My Device'
-    }
-  },
-  'google-play-protect': {
-    zone: 'play-store-profile',
-    label: {
-      en: 'Where to look: Play Store → Top-right profile icon → Play Protect',
-      kn: 'ಎಲ್ಲಿ ನೋಡಬೇಕು: Play Store → ಮೇಲಿನ ಬಲ ಪ್ರೊಫೈಲ್ ಐಕಾನ್ → Play Protect',
-      hi: 'कहाँ देखें: Play Store → ऊपर दाएँ प्रोफ़ाइल आइकन → Play Protect',
-      mr: 'कुठे पहावे: Play Store → वर उजवीकडे प्रोफाइल आयकॉन → Play Protect',
-      bn: 'কোথায় দেখবেন: Play Store → ওপরের ডানে প্রোফাইল আইকন → Play Protect',
-      ta: 'எங்கே பார்க்க வேண்டும்: Play Store → மேல் வலது சுயவிவரம் → Play Protect',
-      gu: 'ક્યાં જોશો: Play Store → ઉપર જમણે પ્રોફાઇલ આઇકન → Play Protect'
-    }
-  },
-  'managing-app-permissions': {
-    zone: 'settings-list',
-    label: {
-      en: 'Where to look: Settings → Apps → Select app → Permissions',
-      kn: 'ಎಲ್ಲಿ ನೋಡಬೇಕು: Settings → Apps → ಆ್ಯಪ್ ಆಯ್ಕೆ → Permissions',
-      hi: 'कहाँ देखें: Settings → Apps → ऐप चुनें → Permissions',
-      mr: 'कुठे पहावे: Settings → Apps → अ‍ॅप निवडा → Permissions',
-      bn: 'কোথায় দেখবেন: Settings → Apps → অ্যাপ বেছে নিন → Permissions',
-      ta: 'எங்கே பார்க்க வேண்டும்: Settings → Apps → செயலி → Permissions',
-      gu: 'ક્યાં જોશો: Settings → Apps → એપ પસંદ કરો → Permissions'
-    }
-  },
-  'phone-and-app-updates': {
-    zone: 'settings-list',
-    label: {
-      en: 'Where to look: Settings → System update or Play Store profile',
-      kn: 'ಎಲ್ಲಿ ನೋಡಬೇಕು: Settings → System update ಅಥವಾ Play Store ಪ್ರೊಫೈಲ್',
-      hi: 'कहाँ देखें: Settings → System update या Play Store प्रोफ़ाइल',
-      mr: 'कुठे पहावे: Settings → System update किंवा Play Store प्रोफाइल',
-      bn: 'কোথায় দেখবেন: Settings → System update বা Play Store প্রোফাইল',
-      ta: 'எங்கே பார்க்க வேண்டும்: Settings → System update அல்லது Play Store சுயவிவரம்',
-      gu: 'ક્યાં જોશો: Settings → System update અથવા Play Store પ્રોફાઇલ'
-    }
-  },
-  'hiding-lock-screen-notifications': {
-    zone: 'settings-list',
-    label: {
-      en: 'Where to look: Settings → Notifications / Lock screen',
-      kn: 'ಎಲ್ಲಿ ನೋಡಬೇಕು: Settings → Notifications / Lock screen',
-      hi: 'कहाँ देखें: Settings → Notifications / Lock screen',
-      mr: 'कुठे पहावे: Settings → Notifications / Lock screen',
-      bn: 'কোথায় দেখবেন: Settings → Notifications / Lock screen',
-      ta: 'எங்கே பார்க்க வேண்டும்: Settings → Notifications / Lock screen',
-      gu: 'ક્યાં જોશો: Settings → Notifications / Lock screen'
-    }
-  },
-  'sim-security-and-backup': {
-    zone: 'settings-list',
-    label: {
-      en: 'Where to look: Settings → Security / System → Backup',
-      kn: 'ಎಲ್ಲಿ ನೋಡಬೇಕು: Settings → Security / System → Backup',
-      hi: 'कहाँ देखें: Settings → Security / System → Backup',
-      mr: 'कुठे पहावे: Settings → Security / System → Backup',
-      bn: 'কোথায় দেখবেন: Settings → Security / System → Backup',
-      ta: 'எங்கே பார்க்க வேண்டும்: Settings → Security / System → Backup',
-      gu: 'ક્યાં જોશો: Settings → Security / System → Backup'
-    }
-  }
-};
-
-function getSavedLanguage(fallback = 'en') {
-  try {
-    return (
-      localStorage.getItem('sahayak_lang') ||
-      localStorage.getItem('sahayakLanguage') ||
-      localStorage.getItem('lang') ||
-      document.documentElement.lang ||
-      fallback
-    );
-  } catch {
-    return fallback;
-  }
-}
-
-function playConfirmationChime() {
-  try {
-    const audio = new Audio(CHIME_AUDIO_PATH);
-    audio.volume = 0.6;
-    audio.play().catch(() => {});
-  } catch {}
-}
-
-function escapeHtml(value) {
-  return String(value).replace(/[&<>"']/g, (ch) => ({
-    '&': '&amp;',
-    '<': '&lt;',
-    '>': '&gt;',
-    '"': '&quot;',
-    "'": '&#39;'
-  }[ch]));
-}
-
-export function getSmartphoneIconSvg(iconKey) {
-  return SMARTPHONE_ICONS[iconKey] || SMARTPHONE_ICONS.power;
-}
-
-export function getPlacementInfo(lessonId, lang = 'en') {
-  const entry = ICON_PLACEMENTS[lessonId];
-  if (!entry) {
-    return { zone: 'settings-list', text: 'Where to look: On your phone screen' };
-  }
-  return {
-    zone: entry.zone,
-    text: entry.label[lang] || entry.label.en
-  };
-}
-
-export function createDeviceSimulator(container, options = {}) {
-  if (!container) return null;
-
-  let lang = options.lang || getSavedLanguage('en');
-  let lessonId = options.lessonId || 'power-on-off';
-
-  let state = {
-    powerOn: true,
-    powerMenuOpen: false,
-    torchOn: false,
-    contactName: '',
-    contactPhone: '',
-    brightness: 70,
-    volume: 75,
-    photoTaken: false,
-    alarmSet: false,
-    sosDialed: false,
-    appQuery: '',
-    wallpaperName: 'Calm Sky',
-    pinEntered: '',
-    keypadLang: lang,
-    wifiConnected: false,
-    hotspotOn: false,
-    uninstalledApp: false,
-    bluetoothPaired: false,
-    searchTopic: '',
-    findDeviceOn: false,
-    playProtectScanned: false,
-    permissionMode: 'Only while using the app',
-    updateDone: false,
-    hideLockPreviews: false,
-    backupDone: false
   };
 
-  function syncLanguageFromApp(nextLang) {
-    if (nextLang && nextLang !== lang) {
-      lang = nextLang;
-      render();
-    }
+  function getT(lang) {
+    return UI_STRINGS[lang] || UI_STRINGS.en;
   }
 
-  function onStorageChange(e) {
-    if (!e || ['sahayak_lang', 'sahayakLanguage', 'lang'].includes(e.key)) {
-      syncLanguageFromApp(getSavedLanguage(lang));
-    }
+  function playChime() {
+    try {
+      const audio = new Audio('./src/assets/audio/chime.mp3');
+      audio.volume = 0.4;
+      audio.play().catch(() => {});
+    } catch (_e) {}
   }
 
-  function onCustomLangEvent(e) {
-    const next = e?.detail?.lang || e?.detail?.language || getSavedLanguage(lang);
-    syncLanguageFromApp(next);
-  }
+  function createGuidedShell(container, lesson, options, config) {
+    const lang = (options && options.language) || 'en';
+    const t = getT(lang);
+    let currentStep = 0;
+    let feedbackMsg = '';
+    let feedbackType = 'info';
 
-  window.addEventListener('storage', onStorageChange);
-  window.addEventListener('sahayak:languageChanged', onCustomLangEvent);
+    function render() {
+      const total = config.steps.length;
+      const isDone = currentStep >= total;
+      const activeInstruction = isDone ? t.completedBody : config.steps[currentStep];
 
-  function getLesson() {
-    return (
-      DEVICE_SECURITY_LESSONS.find((item) => item.id === lessonId) ||
-      DEVICE_SECURITY_LESSONS[0]
-    );
-  }
-
-  function setFeedback(message, tone = 'info') {
-    const box = container.querySelector('[data-sim-feedback]');
-    if (!box) return;
-    box.className = 'sim-feedback';
-    if (tone === 'success') {
-      box.classList.add('is-success');
-      playConfirmationChime();
-    } else if (tone === 'guide') {
-      box.classList.add('is-gentle-guide');
-    }
-    box.textContent = message;
-  }
-
-  function iconButton(iconKey, label, action, primary = true) {
-    return `
-      <button type="button" class="sim-btn ${primary ? 'sim-btn-primary' : ''}" data-action="${action}" style="display:flex;align-items:center;justify-content:center;gap:10px;width:100%;">
-        <span style="display:inline-flex;align-items:center;">${getSmartphoneIconSvg(iconKey)}</span>
-        <span>${label}</span>
-      </button>
-    `;
-  }
-
-  function renderBodyByType(lesson) {
-    switch (lesson.simulatorType) {
-      case 'power-control': {
-        const statusText = !state.powerOn
-          ? 'Phone is switched OFF. Press and hold Power to turn it on.'
-          : state.powerMenuOpen
-            ? 'Power menu open. Tap Power off safely.'
-            : 'Phone is ON and ready.';
-        return `
-          <div class="sim-power-status">${escapeHtml(statusText)}</div>
-          <div class="sim-list">
-            ${iconButton('power', 'Press &amp; Hold Power', 'hold-power', true)}
-            ${
-              state.powerOn && state.powerMenuOpen
-                ? iconButton('power', 'Power off safely', 'confirm-power-off', false)
-                : ''
-            }
-          </div>
-        `;
-      }
-
-      case 'torch-control':
-        return `
-          <div class="sim-torch-indicator ${state.torchOn ? 'is-on' : ''}">
-            ${state.torchOn ? 'Torch / Flashlight is ON' : 'Torch / Flashlight is OFF'}
-          </div>
-          ${iconButton('torch', state.torchOn ? 'Turn Torch OFF' : 'Turn Torch ON', 'toggle-torch', true)}
-        `;
-
-      case 'dialer-contacts':
-        return `
-          <div class="sim-list">
-            <label class="sim-row-sub">
-              Contact Name
-              <input type="text" data-input="contactName" value="${escapeHtml(state.contactName)}" placeholder="e.g., Ramesh" style="width:100%;min-height:48px;padding:10px;margin-top:4px;border-radius:10px;border:1.5px solid var(--sim-border);font-size:1rem;" />
-            </label>
-            <label class="sim-row-sub">
-              10-Digit Number
-              <input type="tel" data-input="contactPhone" value="${escapeHtml(state.contactPhone)}" placeholder="e.g., 9876543210" style="width:100%;min-height:48px;padding:10px;margin-top:4px;border-radius:10px;border:1.5px solid var(--sim-border);font-size:1rem;" />
-            </label>
-            ${iconButton('contacts', 'Save Contact', 'save-contact', true)}
-          </div>
-        `;
-
-      case 'display-sound':
-        return `
-          <div class="sim-list">
-            <div class="sim-row-card">
-              <div style="display:flex;align-items:center;gap:10px;">
-                ${getSmartphoneIconSvg('brightness')}
-                <div class="sim-row-meta">
-                  <span class="sim-row-label">Brightness</span>
-                  <span class="sim-row-sub">${state.brightness}%</span>
-                </div>
-              </div>
-              <button type="button" class="sim-btn" data-action="cycle-brightness">Adjust</button>
-            </div>
-            <div class="sim-row-card">
-              <div style="display:flex;align-items:center;gap:10px;">
-                ${getSmartphoneIconSvg('alarm')}
-                <div class="sim-row-meta">
-                  <span class="sim-row-label">Ring Volume</span>
-                  <span class="sim-row-sub">${state.volume}%</span>
-                </div>
-              </div>
-              <button type="button" class="sim-btn" data-action="cycle-volume">Adjust</button>
-            </div>
-          </div>
-        `;
-
-      case 'camera-photos':
-        return `
-          <div class="sim-list">
-            ${iconButton('camera', 'Click Shutter Button', 'take-photo', true)}
-            <div class="sim-row-sub">${state.photoTaken ? '1 photo saved in Gallery.' : 'No practice photo clicked yet.'}</div>
-          </div>
-        `;
-
-      case 'alarm-reminder':
-        return `
-          <div class="sim-list">
-            ${iconButton('alarm', state.alarmSet ? 'Daily 8:00 AM Reminder Saved' : 'Set 8:00 AM Medicine Reminder', 'set-alarm', true)}
-          </div>
-        `;
-
-      case 'emergency-sos':
-        return `
-          <div class="sim-list">
-            ${iconButton('sos', 'Practice Dial 112 (Safe Demo)', 'dial-112', true)}
-          </div>
-        `;
-
-      case 'app-search':
-        return `
-          <div class="sim-list">
-            <input type="text" data-input="appQuery" value="${escapeHtml(state.appQuery)}" placeholder="Type app name (e.g., Clock)" style="width:100%;min-height:48px;padding:10px;border-radius:10px;border:1.5px solid var(--sim-border);font-size:1rem;" />
-            ${iconButton('search', 'Search Apps', 'find-app', true)}
-          </div>
-        `;
-
-      case 'wallpaper-picker':
-        return `
-          <div class="sim-list">
-            ${iconButton('wallpaper', `Set Calm Wallpaper (${escapeHtml(state.wallpaperName)})`, 'change-wallpaper', true)}
-          </div>
-        `;
-
-      case 'screen-lock':
-        return `
-          <div class="sim-list">
-            <input type="password" inputmode="numeric" maxlength="6" data-input="pinEntered" value="${escapeHtml(state.pinEntered)}" placeholder="Enter 4-digit practice PIN" style="width:100%;min-height:48px;padding:10px;border-radius:10px;border:1.5px solid var(--sim-border);font-size:1rem;" />
-            ${iconButton('lock', 'Confirm Screen Lock PIN', 'set-pin', true)}
-          </div>
-        `;
-
-      case 'keypad-language':
-        return `
-          <div class="sim-list">
-            ${iconButton('keypad', `Switch Keypad Language (${escapeHtml(state.keypadLang.toUpperCase())})`, 'switch-keypad-lang', true)}
-          </div>
-        `;
-
-      case 'wifi-hotspot':
-        return `
-          <div class="sim-list">
-            <button type="button" class="sim-row-card" data-action="toggle-wifi">
-              <div style="display:flex;align-items:center;gap:10px;">
-                ${getSmartphoneIconSvg('wifi')}
-                <div class="sim-row-meta">
-                  <span class="sim-row-label">Home Wi-Fi</span>
-                  <span class="sim-row-sub">${state.wifiConnected ? 'Connected' : 'Tap to connect'}</span>
-                </div>
-              </div>
-              <span>${state.wifiConnected ? 'ON' : 'OFF'}</span>
-            </button>
-            <button type="button" class="sim-row-card" data-action="toggle-hotspot">
-              <div style="display:flex;align-items:center;gap:10px;">
-                ${getSmartphoneIconSvg('wifi')}
-                <div class="sim-row-meta">
-                  <span class="sim-row-label">Wi-Fi Hotspot</span>
-                  <span class="sim-row-sub">${state.hotspotOn ? 'Sharing internet' : 'Tap to turn on'}</span>
-                </div>
-              </div>
-              <span>${state.hotspotOn ? 'ON' : 'OFF'}</span>
+      container.innerHTML = `
+        <div class="device-sim-wrapper" style="padding: 12px; font-family: 'Plus Jakarta Sans', sans-serif;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+            <span style="background:#EFF6FF; color:#1E40AF; border:1px solid #1E40AF; padding:4px 10px; border-radius:999px; font-size:0.85rem; font-weight:700;">
+              ${t.badge} (${Math.min(currentStep + 1, total)}/${total})
+            </span>
+            <button type="button" data-sim-reset style="background:#FFFFFF; color:#1C1917; border:1.5px solid #D6D3D1; border-radius:8px; padding:6px 12px; font-size:0.85rem; font-weight:700; cursor:pointer;">
+              ${t.reset}
             </button>
           </div>
-        `;
 
-      case 'play-store-safe':
-        return `
-          <div class="sim-list">
-            <button type="button" class="sim-row-card" data-action="pick-ad">
-              <div style="display:flex;align-items:center;gap:10px;">
-                ${getSmartphoneIconSvg('playstore')}
-                <div class="sim-row-meta">
-                  <span class="sim-row-label">Quick Loan &amp; Cash App</span>
-                  <span class="sim-row-sub">Sponsored · Ad</span>
-                </div>
-              </div>
-              <span>Ad</span>
-            </button>
-            <button type="button" class="sim-row-card" data-action="pick-genuine">
-              <div style="display:flex;align-items:center;gap:10px;">
-                ${getSmartphoneIconSvg('shield')}
-                <div class="sim-row-meta">
-                  <span class="sim-row-label">DigiLocker (Official)</span>
-                  <span class="sim-row-sub">Verified Publisher · No Ad</span>
-                </div>
-              </div>
-              <span>Install</span>
-            </button>
+          <div style="background:${isDone ? '#DCFCE7' : '#EFF6FF'}; border:1.5px solid ${isDone ? '#15803D' : '#1E40AF'}; color:${isDone ? '#14532D' : '#1E3A8A'}; padding:10px 12px; border-radius:10px; margin-bottom:12px; font-size:0.95rem; font-weight:600; line-height:1.5;">
+            ${isDone ? `✅ <strong>${t.completedTitle}</strong><br>${t.completedBody}` : `👉 <strong>${t.stepPrefix} ${currentStep + 1}:</strong> ${activeInstruction}`}
           </div>
-        `;
 
-      case 'uninstall-app':
-        return `
-          <div class="sim-list">
-            ${iconButton('uninstall', state.uninstalledApp ? 'Unwanted App Removed' : 'Uninstall Unused Demo App', 'uninstall-demo-app', true)}
-          </div>
-        `;
+          <div data-sim-stage></div>
 
-      case 'bluetooth-pair':
-        return `
-          <div class="sim-list">
-            <button type="button" class="sim-row-card" data-action="pair-speaker">
-              <div style="display:flex;align-items:center;gap:10px;">
-                ${getSmartphoneIconSvg('bluetooth')}
-                <div class="sim-row-meta">
-                  <span class="sim-row-label">Living Room Speaker</span>
-                  <span class="sim-row-sub">${state.bluetoothPaired ? 'Connected' : 'Tap to pair'}</span>
-                </div>
-              </div>
-              <span>${state.bluetoothPaired ? 'Paired' : 'Pair'}</span>
-            </button>
-          </div>
-        `;
-
-      case 'safe-search':
-        return `
-          <div class="sim-list">
-            <input type="text" data-input="searchTopic" value="${escapeHtml(state.searchTopic)}" placeholder="Try searching: weather or bhajan" style="width:100%;min-height:48px;padding:10px;border-radius:10px;border:1.5px solid var(--sim-border);font-size:1rem;" />
-            ${iconButton('search', 'Search Safely', 'run-safe-search', true)}
-          </div>
-        `;
-
-      case 'find-device':
-        return `
-          <div class="sim-list">
-            ${iconButton('finddevice', state.findDeviceOn ? 'Find My Device is ON' : 'Turn ON Find My Device', 'toggle-find-device', true)}
-          </div>
-        `;
-
-      case 'play-protect':
-        return iconButton('shield', state.playProtectScanned ? 'Scan Again with Play Protect' : 'Scan Device with Play Protect', 'run-play-protect', true);
-
-      case 'app-permissions':
-        return `
-          <div class="sim-list">
-            ${iconButton('permissions', `Camera Access: ${escapeHtml(state.permissionMode)}`, 'toggle-permission', true)}
-          </div>
-        `;
-
-      case 'system-updates':
-        return `
-          <div class="sim-list">
-            ${iconButton('update', state.updateDone ? 'System & Apps Up to Date' : 'Check & Install Safe Update', 'run-update', true)}
-          </div>
-        `;
-
-      case 'lock-notifications':
-        return `
-          <div class="sim-list">
-            ${iconButton('eyeoff', state.hideLockPreviews ? 'Sensitive OTPs Hidden on Lock Screen' : 'Hide Sensitive OTPs on Lock Screen', 'toggle-lock-privacy', true)}
-          </div>
-        `;
-
-      case 'sim-backup':
-        return `
-          <div class="sim-list">
-            ${iconButton('backup', state.backupDone ? 'Contacts & Photos Backed Up' : 'Back Up Contacts & Photos Now', 'run-backup', true)}
-          </div>
-        `;
-
-      default:
-        return iconButton('shield', 'Practice Step Complete', 'complete-practice', true);
-    }
-  }
-
-  function render() {
-    lang = options.lang || getSavedLanguage(lang);
-    const lesson = getLesson();
-    const titleText = lesson.title?.[lang] || lesson.title?.en || '';
-    const placement = getPlacementInfo(lesson.id, lang);
-
-    container.innerHTML = `
-      <div class="sahayak-sim-wrapper" data-lang="${escapeHtml(lang)}">
-        <div class="sim-phone-frame">
-          <div class="sim-phone-notch" aria-hidden="true"></div>
-          <div class="sim-phone-screen">
-            <div>
-              <div class="sim-screen-header">
-                <div style="display:flex;align-items:center;gap:8px;">
-                  <span style="display:inline-flex;color:var(--sim-accent);">${getSmartphoneIconSvg(lesson.icon)}</span>
-                  <h3 class="sim-screen-title">${escapeHtml(titleText)}</h3>
-                </div>
-                <span class="sim-safe-pill">Safe Practice</span>
-              </div>
-              <div class="sim-row-sub" data-placement-zone="${escapeHtml(placement.zone)}" style="margin-top:8px;font-weight:600;">
-                ${escapeHtml(placement.text)}
-              </div>
-              <div style="margin-top:12px;">
-                ${renderBodyByType(lesson)}
-              </div>
+          ${feedbackMsg ? `
+            <div style="margin-top:10px; padding:8px 12px; border-radius:8px; font-size:0.9rem; font-weight:600; background:${feedbackType === 'warn' ? '#FEF3C7' : '#F0FDF4'}; color:${feedbackType === 'warn' ? '#92400E' : '#166534'}; border:1px solid ${feedbackType === 'warn' ? '#F59E0B' : '#22C55E'};">
+              ${feedbackMsg}
             </div>
-
-            <div class="sim-feedback" data-sim-feedback role="status" aria-live="polite">
-              Tap a button above to practice safely—nothing on your real phone is changed.
-            </div>
-
-            <div class="sim-phone-footer">
-              <button type="button" class="sim-reset-btn" data-action="reset-sim">
-                Reset Practice
-              </button>
-            </div>
-          </div>
+          ` : ''}
         </div>
-      </div>
-    `;
+      `;
 
-    bindEvents();
-  }
-
-  function bindEvents() {
-    container.querySelectorAll('[data-input]').forEach((input) => {
-      input.addEventListener('input', (e) => {
-        const key = e.target.getAttribute('data-input');
-        state[key] = e.target.value;
+      container.querySelector('[data-sim-reset]').addEventListener('click', () => {
+        currentStep = 0;
+        feedbackMsg = '';
+        if (typeof config.onReset === 'function') config.onReset();
+        render();
       });
-    });
 
-    container.querySelectorAll('[data-action]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const action = btn.getAttribute('data-action');
-        switch (action) {
-          case 'hold-power':
-            if (!state.powerOn) {
-              state.powerOn = true;
-              state.powerMenuOpen = false;
-              render();
-              setFeedback('Nice job! Your phone is now switched ON.', 'success');
-            } else {
-              state.powerMenuOpen = true;
-              render();
-              setFeedback('Power menu opened. Tap Power off safely to turn it off.', 'info');
-            }
-            break;
-
-          case 'confirm-power-off':
-            state.powerOn = false;
-            state.powerMenuOpen = false;
-            render();
-            setFeedback('Phone switched OFF safely. Your contacts and photos are untouched.', 'success');
-            break;
-
-          case 'toggle-torch':
-            state.torchOn = !state.torchOn;
-            render();
-            setFeedback(
-              state.torchOn
-                ? 'Torch is ON. Tap again when finished to save battery.'
-                : 'Torch is OFF. Battery is saved.',
-              'success'
-            );
-            break;
-
-          case 'save-contact':
-            if (!state.contactName.trim() || !state.contactPhone.trim()) {
-              setFeedback('Enter a name and phone number first, then tap Save Contact.', 'guide');
-            } else {
-              setFeedback(`Saved "${state.contactName.trim()}" in your practice contacts.`, 'success');
-            }
-            break;
-
-          case 'cycle-brightness':
-            state.brightness = state.brightness >= 90 ? 50 : state.brightness + 20;
-            render();
-            setFeedback(`Brightness set to ${state.brightness}% for comfortable reading.`, 'success');
-            break;
-
-          case 'cycle-volume':
-            state.volume = state.volume >= 100 ? 60 : state.volume + 20;
-            render();
-            setFeedback(`Ring volume set to ${state.volume}%.`, 'success');
-            break;
-
-          case 'take-photo':
-            state.photoTaken = true;
-            render();
-            setFeedback('Photo clicked and saved to your practice Gallery.', 'success');
-            break;
-
-          case 'set-alarm':
-            state.alarmSet = true;
-            render();
-            setFeedback('Daily 8:00 AM reminder saved.', 'success');
-            break;
-
-          case 'dial-112':
-            state.sosDialed = true;
-            setFeedback('In a real emergency, 112 connects to India emergency services.', 'success');
-            break;
-
-          case 'find-app':
-            setFeedback(
-              state.appQuery.trim()
-                ? `Found matching app for "${state.appQuery.trim()}".`
-                : 'Type a few letters of an app name to find it quickly.',
-              state.appQuery.trim() ? 'success' : 'guide'
-            );
-            break;
-
-          case 'change-wallpaper':
-            state.wallpaperName = state.wallpaperName === 'Calm Sky' ? 'Soft Meadow' : 'Calm Sky';
-            render();
-            setFeedback(`Wallpaper updated to ${state.wallpaperName}.`, 'success');
-            break;
-
-          case 'set-pin':
-            if (state.pinEntered.trim().length < 4) {
-              setFeedback('Enter at least 4 digits for your practice PIN.', 'guide');
-            } else {
-              setFeedback('Practice screen lock PIN confirmed. Remember to note it safely.', 'success');
-            }
-            break;
-
-          case 'switch-keypad-lang': {
-            const order = ['en', 'kn', 'hi', 'mr', 'bn', 'ta', 'gu'];
-            const nextIdx = (order.indexOf(state.keypadLang) + 1) % order.length;
-            state.keypadLang = order[nextIdx];
-            render();
-            setFeedback(`Keypad switched to ${state.keypadLang.toUpperCase()}.`, 'success');
-            break;
+      const stageEl = container.querySelector('[data-sim-stage]');
+      config.renderStage(stageEl, {
+        currentStep,
+        isDone,
+        advance: (msg) => {
+          currentStep += 1;
+          feedbackMsg = msg || '';
+          feedbackType = 'ok';
+          playChime();
+          if (currentStep >= total && options && typeof options.onComplete === 'function') {
+            options.onComplete();
           }
-
-          case 'toggle-wifi':
-            state.wifiConnected = !state.wifiConnected;
-            render();
-            setFeedback(
-              state.wifiConnected ? 'Connected to Home Wi-Fi.' : 'Home Wi-Fi turned off.',
-              'success'
-            );
-            break;
-
-          case 'toggle-hotspot':
-            state.hotspotOn = !state.hotspotOn;
-            render();
-            setFeedback(
-              state.hotspotOn ? 'Wi-Fi Hotspot is ON.' : 'Wi-Fi Hotspot is OFF.',
-              'success'
-            );
-            break;
-
-          case 'pick-ad':
-            setFeedback(
-              'That listing is marked Sponsored / Ad. Skipping ads helps you pick genuine apps safely.',
-              'guide'
-            );
-            break;
-
-          case 'pick-genuine':
-            setFeedback('Great choice! You picked the official app without clicking an ad.', 'success');
-            break;
-
-          case 'uninstall-demo-app':
-            state.uninstalledApp = true;
-            render();
-            setFeedback('Unwanted demo app removed cleanly.', 'success');
-            break;
-
-          case 'pair-speaker':
-            state.bluetoothPaired = !state.bluetoothPaired;
-            render();
-            setFeedback(
-              state.bluetoothPaired
-                ? 'Living Room Speaker is paired and ready.'
-                : 'Speaker disconnected cleanly.',
-              'success'
-            );
-            break;
-
-          case 'run-safe-search':
-            setFeedback(
-              state.searchTopic.trim()
-                ? `Showing safe results for "${state.searchTopic.trim()}".`
-                : 'Type a simple topic like weather or bhajan to search.',
-              state.searchTopic.trim() ? 'success' : 'guide'
-            );
-            break;
-
-          case 'toggle-find-device':
-            state.findDeviceOn = !state.findDeviceOn;
-            render();
-            setFeedback(
-              state.findDeviceOn ? 'Find My Device is enabled.' : 'Find My Device is off.',
-              'success'
-            );
-            break;
-
-          case 'run-play-protect':
-            state.playProtectScanned = true;
-            render();
-            setFeedback('Play Protect scan complete: No harmful apps found in this check.', 'success');
-            break;
-
-          case 'toggle-permission':
-            state.permissionMode =
-              state.permissionMode === 'Only while using the app'
-                ? "Don't allow"
-                : 'Only while using the app';
-            render();
-            setFeedback(`Permission set to "${state.permissionMode}".`, 'success');
-            break;
-
-          case 'run-update':
-            state.updateDone = true;
-            render();
-            setFeedback('Safe update completed.', 'success');
-            break;
-
-          case 'toggle-lock-privacy':
-            state.hideLockPreviews = !state.hideLockPreviews;
-            render();
-            setFeedback('Lock-screen notification privacy updated.', 'success');
-            break;
-
-          case 'run-backup':
-            state.backupDone = true;
-            render();
-            setFeedback('Contacts and photos backup completed in this practice view.', 'success');
-            break;
-
-          case 'reset-sim':
-            state = {
-              powerOn: true,
-              powerMenuOpen: false,
-              torchOn: false,
-              contactName: '',
-              contactPhone: '',
-              brightness: 70,
-              volume: 75,
-              photoTaken: false,
-              alarmSet: false,
-              sosDialed: false,
-              appQuery: '',
-              wallpaperName: 'Calm Sky',
-              pinEntered: '',
-              keypadLang: lang,
-              wifiConnected: false,
-              hotspotOn: false,
-              uninstalledApp: false,
-              bluetoothPaired: false,
-              searchTopic: '',
-              findDeviceOn: false,
-              playProtectScanned: false,
-              permissionMode: 'Only while using the app',
-              updateDone: false,
-              hideLockPreviews: false,
-              backupDone: false
-            };
-            render();
-            break;
-
-          default:
-            setFeedback('Practice step completed safely.', 'success');
-            break;
+          render();
+        },
+        warn: (customHint) => {
+          feedbackMsg = customHint || t.wrongHint;
+          feedbackType = 'warn';
+          render();
         }
       });
-    });
-  }
-
-  render();
-
-  return {
-    setLanguage(nextLang) {
-      options.lang = nextLang || getSavedLanguage('en');
-      lang = options.lang;
-      render();
-    },
-    setLesson(nextLessonId) {
-      lessonId = nextLessonId;
-      render();
-    },
-    destroy() {
-      window.removeEventListener('storage', onStorageChange);
-      window.removeEventListener('sahayak:languageChanged', onCustomLangEvent);
-      container.innerHTML = '';
-    }
-  };
-}
-
-// Bridge helper for main app / simulator-host integration
-window.SahayakDeviceSim = {
-  _instance: null,
-  mount(targetOrSelector, opts = {}) {
-    const el =
-      typeof targetOrSelector === 'string'
-        ? document.querySelector(targetOrSelector)
-        : targetOrSelector;
-    if (!el) return null;
-    if (this._instance && typeof this._instance.destroy === 'function') {
-      this._instance.destroy();
-    }
-    this._instance = createDeviceSimulator(el, opts);
-    return this._instance;
-  },
-  setLanguage(nextLang) {
-    if (this._instance && typeof this._instance.setLanguage === 'function') {
-      this._instance.setLanguage(nextLang);
-    }
-  },
-  setLesson(nextLessonId) {
-    if (this._instance && typeof this._instance.setLesson === 'function') {
-      this._instance.setLesson(nextLessonId);
-    }
-  }
-};
-
-function createSimulatorHostRenderer(fixedLessonId) {
-  return function renderDeviceSimulatorInHost(ctx) {
-    if (!ctx || !ctx.viewport) return undefined;
-
-    const initialLang =
-      typeof ctx.getLanguage === 'function'
-        ? ctx.getLanguage()
-        : getSavedLanguage('en');
-
-    const mountNode = document.createElement('div');
-    ctx.viewport.innerHTML = '';
-    ctx.viewport.appendChild(mountNode);
-
-    const instance = createDeviceSimulator(mountNode, {
-      lang: initialLang,
-      lessonId: fixedLessonId || ctx.simulatorId
-    });
-
-    if (!instance) return undefined;
-
-    if (window.SahayakDeviceSim) {
-      window.SahayakDeviceSim._instance = instance;
     }
 
+    render();
     return {
-      destroy() {
-        if (window.SahayakDeviceSim && window.SahayakDeviceSim._instance === instance) {
-          window.SahayakDeviceSim._instance = null;
-        }
-        if (typeof instance.destroy === 'function') {
-          instance.destroy();
-        }
-      }
+      updateLanguage: () => render(),
+      destroy: () => { container.innerHTML = ''; }
     };
+  }
+
+  function btnStyle(isTarget, extra = '') {
+    return `display:block; width:100%; min-height:48px; margin:8px 0; padding:10px 14px; border-radius:10px; font-size:0.95rem; font-weight:700; cursor:pointer; text-align:left; border:2px solid ${isTarget ? '#1E40AF' : '#D6D3D1'}; background:${isTarget ? '#1E40AF' : '#FFFFFF'}; color:${isTarget ? '#FFFFFF' : '#1C1917'}; ${extra}`;
+  }
+
+  const DEVICE_SIMULATORS = {
+    // 1. Power On / Off
+    'power-control'(container, lesson, options) {
+      return createGuidedShell(container, lesson, options, {
+        steps: [
+          'Press and hold the side Power button to wake the phone.',
+          'Press and hold the side Power button again to open the Power Menu.',
+          'Tap "Power off" to shut down safely.'
+        ],
+        renderStage(stage, ctx) {
+          const screenState = ctx.currentStep === 0 ? 'Screen OFF (Black)' : ctx.currentStep === 1 ? 'Home Screen ON' : ctx.currentStep === 2 ? 'Power Menu Open' : 'Phone Safely Powered Off';
+          stage.innerHTML = `
+            <div style="background:${ctx.currentStep === 0 || ctx.isDone ? '#1C1917' : '#F8FAFC'}; color:${ctx.currentStep === 0 || ctx.isDone ? '#F8FAFC' : '#1C1917'}; border:2px solid #CBD5E1; border-radius:14px; padding:16px; text-align:center;">
+              <div style="font-size:1rem; font-weight:700; margin-bottom:12px;">📱 ${screenState}</div>
+              <button type="button" data-power-btn style="${btnStyle(ctx.currentStep === 0 || ctx.currentStep === 1)}">🔘 Hold Side Power Button</button>
+              ${ctx.currentStep >= 2 ? `<button type="button" data-power-off style="${btnStyle(ctx.currentStep === 2, 'background:#B91C1C;border-color:#B91C1C;color:#FFFFFF;')}">⏻ Power off</button>` : ''}
+            </div>
+          `;
+          stage.querySelector('[data-power-btn]').addEventListener('click', () => {
+            if (ctx.currentStep === 0) ctx.advance('Screen turned ON!');
+            else if (ctx.currentStep === 1) ctx.advance('Power menu appeared on screen.');
+            else ctx.warn('Now tap "Power off" on the screen.');
+          });
+          const offBtn = stage.querySelector('[data-power-off]');
+          if (offBtn) {
+            offBtn.addEventListener('click', () => {
+              if (ctx.currentStep === 2) ctx.advance('Phone switched off safely!');
+            });
+          }
+        }
+      });
+    },
+
+    // 2. Torch / Flashlight
+    'torch-control'(container, lesson, options) {
+      return createGuidedShell(container, lesson, options, {
+        steps: [
+          'Swipe down (tap below) to open Quick Settings.',
+          'Tap "Flashlight" to turn the torch ON.',
+          'Tap "Flashlight" again to turn it OFF and save battery.'
+        ],
+        renderStage(stage, ctx) {
+          const torchOn = ctx.currentStep === 2;
+          stage.innerHTML = `
+            <div style="background:${torchOn ? '#FEF9C3' : '#F8FAFC'}; border:2px solid ${torchOn ? '#EAB308' : '#CBD5E1'}; border-radius:14px; padding:14px;">
+              ${ctx.currentStep === 0
+                ? `<button type="button" data-swipe style="${btnStyle(true)}">⬇️ Swipe Down Quick Settings</button>`
+                : `<div style="text-align:center; font-weight:700; margin-bottom:10px;">${torchOn ? '🔦 Flashlight is ON (Bright)' : '🌑 Flashlight is OFF'}</div>
+                   <button type="button" data-torch style="${btnStyle(ctx.currentStep === 1 || ctx.currentStep === 2)}">🔦 Flashlight / Torch</button>`}
+            </div>
+          `;
+          const swipe = stage.querySelector('[data-swipe]');
+          if (swipe) swipe.addEventListener('click', () => ctx.advance('Quick Settings opened!'));
+          const torch = stage.querySelector('[data-torch]');
+          if (torch) {
+            torch.addEventListener('click', () => {
+              if (ctx.currentStep === 1) ctx.advance('Torch turned ON!');
+              else if (ctx.currentStep === 2) ctx.advance('Torch turned OFF—battery saved!');
+            });
+          }
+        }
+      });
+    },
+
+    // 3. Saving a Contact
+    'dialer-contacts'(container, lesson, options) {
+      return createGuidedShell(container, lesson, options, {
+        steps: [
+          'Tap "Enter 10-Digit Number" on the Phone keypad.',
+          'Tap "Create new contact".',
+          'Tap "Save Contact (Dr. Sharma)" to store it.'
+        ],
+        renderStage(stage, ctx) {
+          stage.innerHTML = `
+            <div style="background:#F8FAFC; border:2px solid #CBD5E1; border-radius:14px; padding:14px;">
+              <div style="background:#FFFFFF; border:1px solid #CBD5E1; border-radius:8px; padding:10px; font-size:1.1rem; font-weight:700; text-align:center; margin-bottom:10px;">
+                ${ctx.currentStep === 0 ? '📞 Keypad Ready' : '📞 98765 43210'}
+              </div>
+              ${ctx.currentStep === 0 ? `<button type="button" data-s1 style="${btnStyle(true)}">🔢 Type 98765 43210</button>` : ''}
+              ${ctx.currentStep === 1 ? `<button type="button" data-s2 style="${btnStyle(true)}">➕ Create new contact</button>` : ''}
+              ${ctx.currentStep >= 2 ? `<button type="button" data-s3 style="${btnStyle(ctx.currentStep === 2, 'background:#15803D;border-color:#15803D;color:#FFFFFF;')}">💾 Save ("Dr. Sharma")</button>` : ''}
+            </div>
+          `;
+          const b1 = stage.querySelector('[data-s1]');
+          if (b1) b1.addEventListener('click', () => ctx.advance('10-digit number entered.'));
+          const b2 = stage.querySelector('[data-s2]');
+          if (b2) b2.addEventListener('click', () => ctx.advance('New contact card opened.'));
+          const b3 = stage.querySelector('[data-s3]');
+          if (b3) b3.addEventListener('click', () => { if (ctx.currentStep === 2) ctx.advance('Saved "Dr. Sharma" to Contacts!'); });
+        }
+      });
+    },
+
+    // 4. Brightness, Volume & Ringtone
+    'display-sound'(container, lesson, options) {
+      return createGuidedShell(container, lesson, options, {
+        steps: [
+          'Tap "Increase Brightness" for clear outdoor reading.',
+          'Tap "Raise Ring Volume" so calls are loud.',
+          'Tap "Select Clear Ringtone" to confirm.'
+        ],
+        renderStage(stage, ctx) {
+          stage.innerHTML = `
+            <div style="background:${ctx.currentStep >= 1 ? '#FFFFFF' : '#E2E8F0'}; border:2px solid #CBD5E1; border-radius:14px; padding:14px;">
+              <button type="button" data-s1 style="${btnStyle(ctx.currentStep === 0)}">☀️ Increase Brightness (${ctx.currentStep >= 1 ? '85%' : '30%'})</button>
+              <button type="button" data-s2 style="${btnStyle(ctx.currentStep === 1)}">🔊 Raise Ring Volume (${ctx.currentStep >= 2 ? 'Max' : 'Low'})</button>
+              <button type="button" data-s3 style="${btnStyle(ctx.currentStep === 2)}">🎵 Phone ringtone: Classic Bell</button>
+            </div>
+          `;
+          stage.querySelector('[data-s1]').addEventListener('click', () => ctx.currentStep === 0 ? ctx.advance('Screen brightness raised!') : ctx.warn());
+          stage.querySelector('[data-s2]').addEventListener('click', () => ctx.currentStep === 1 ? ctx.advance('Ringtone volume is now loud and clear.') : ctx.warn());
+          stage.querySelector('[data-s3]').addEventListener('click', () => ctx.currentStep === 2 ? ctx.advance('Clear ringtone selected!') : ctx.warn());
+        }
+      });
+    },
+
+    // 5. Camera & Gallery
+    'camera-photos'(container, lesson, options) {
+      return createGuidedShell(container, lesson, options, {
+        steps: [
+          'Tap the "Camera" app icon.',
+          'Tap the large "Shutter" button to take a photo.',
+          'Tap "Photos / Gallery" to view your saved picture.'
+        ],
+        renderStage(stage, ctx) {
+          stage.innerHTML = `
+            <div style="background:#F8FAFC; border:2px solid #CBD5E1; border-radius:14px; padding:14px; text-align:center;">
+              <div style="background:#DBEAFE; border-radius:10px; padding:18px; margin-bottom:10px; font-size:1.1rem; font-weight:700;">
+                ${ctx.currentStep === 0 ? '📱 Home Screen' : ctx.currentStep === 1 ? '🌺 Live Camera Viewfinder' : ctx.currentStep === 2 ? '📸 Photo Captured!' : '🖼️ Gallery: Family & Flowers.jpg'}
+              </div>
+              ${ctx.currentStep === 0 ? `<button type="button" data-s1 style="${btnStyle(true)}">📷 Open Camera</button>` : ''}
+              ${ctx.currentStep === 1 ? `<button type="button" data-s2 style="${btnStyle(true)}">⚪ Tap Shutter Button</button>` : ''}
+              ${ctx.currentStep >= 2 ? `<button type="button" data-s3 style="${btnStyle(ctx.currentStep === 2)}">🖼️ Open Photos / Gallery</button>` : ''}
+            </div>
+          `;
+          const s1 = stage.querySelector('[data-s1]');
+          if (s1) s1.addEventListener('click', () => ctx.advance('Camera opened!'));
+          const s2 = stage.querySelector('[data-s2]');
+          if (s2) s2.addEventListener('click', () => ctx.advance('Photo clicked!'));
+          const s3 = stage.querySelector('[data-s3]');
+          if (s3) s3.addEventListener('click', () => { if (ctx.currentStep === 2) ctx.advance('Viewing photo in Gallery!'); });
+        }
+      });
+    },
+
+    // 6. Alarms & Medicine Reminders
+    'alarm-reminder'(container, lesson, options) {
+      return createGuidedShell(container, lesson, options, {
+        steps: [
+          'Open "Clock" and tap "+ Add Alarm".',
+          'Select "08:00 AM — Morning Medicine".',
+          'Tap "Save" with Daily Repeat ON.'
+        ],
+        renderStage(stage, ctx) {
+          stage.innerHTML = `
+            <div style="background:#F8FAFC; border:2px solid #CBD5E1; border-radius:14px; padding:14px;">
+              ${ctx.currentStep === 0 ? `<button type="button" data-s1 style="${btnStyle(true)}">⏰ Clock → + Add Alarm</button>` : ''}
+              ${ctx.currentStep === 1 ? `<button type="button" data-s2 style="${btnStyle(true)}">💊 Set 08:00 AM (Morning Medicine)</button>` : ''}
+              ${ctx.currentStep >= 2 ? `<button type="button" data-s3 style="${btnStyle(ctx.currentStep === 2, 'background:#15803D;border-color:#15803D;color:#FFFFFF;')}">✅ Repeat Daily → Save</button>` : ''}
+            </div>
+          `;
+          const s1 = stage.querySelector('[data-s1]');
+          if (s1) s1.addEventListener('click', () => ctx.advance('Alarm time picker opened.'));
+          const s2 = stage.querySelector('[data-s2]');
+          if (s2) s2.addEventListener('click', () => ctx.advance('08:00 AM medicine time chosen.'));
+          const s3 = stage.querySelector('[data-s3]');
+          if (s3) s3.addEventListener('click', () => { if (ctx.currentStep === 2) ctx.advance('Daily 08:00 AM reminder saved!'); });
+        }
+      });
+    },
+
+    // 7. Emergency 112 & SOS
+    'emergency-sos'(container, lesson, options) {
+      return createGuidedShell(container, lesson, options, {
+        steps: [
+          'Tap "Emergency call / SOS" on the Lock Screen.',
+          'Dial "112" on the emergency keypad.',
+          'Tap the green "Call" button (Safe Demo Mode).'
+        ],
+        renderStage(stage, ctx) {
+          stage.innerHTML = `
+            <div style="background:#FEF2F2; border:2px solid #FCA5A5; border-radius:14px; padding:14px;">
+              ${ctx.currentStep === 0 ? `<button type="button" data-s1 style="${btnStyle(true, 'background:#B91C1C;border-color:#B91C1C;color:#FFFFFF;')}">🆘 Emergency call / SOS</button>` : ''}
+              ${ctx.currentStep === 1 ? `<button type="button" data-s2 style="${btnStyle(true)}">🔢 Dial 112</button>` : ''}
+              ${ctx.currentStep >= 2 ? `<button type="button" data-s3 style="${btnStyle(ctx.currentStep === 2, 'background:#15803D;border-color:#15803D;color:#FFFFFF;')}">📞 Call 112 (Practice Demo)</button>` : ''}
+            </div>
+          `;
+          const s1 = stage.querySelector('[data-s1]');
+          if (s1) s1.addEventListener('click', () => ctx.advance('Emergency dialer opened.'));
+          const s2 = stage.querySelector('[data-s2]');
+          if (s2) s2.addEventListener('click', () => ctx.advance('112 entered on keypad.'));
+          const s3 = stage.querySelector('[data-s3]');
+          if (s3) s3.addEventListener('click', () => { if (ctx.currentStep === 2) ctx.advance('Demo 112 emergency call practiced safely!'); });
+        }
+      });
+    },
+
+    // 8. Finding Installed App
+    'app-search'(container, lesson, options) {
+      return createGuidedShell(container, lesson, options, {
+        steps: [
+          'Swipe up to open All Apps.',
+          'Tap the "Search" bar and type "You".',
+          'Tap the "YouTube" icon to open it.'
+        ],
+        renderStage(stage, ctx) {
+          stage.innerHTML = `
+            <div style="background:#F8FAFC; border:2px solid #CBD5E1; border-radius:14px; padding:14px;">
+              ${ctx.currentStep === 0 ? `<button type="button" data-s1 style="${btnStyle(true)}">⬆️ Swipe Up for App Drawer</button>` : ''}
+              ${ctx.currentStep === 1 ? `<button type="button" data-s2 style="${btnStyle(true)}">🔍 Tap Search & Type "You"</button>` : ''}
+              ${ctx.currentStep >= 2 ? `<button type="button" data-s3 style="${btnStyle(ctx.currentStep === 2)}">▶️ Open YouTube</button>` : ''}
+            </div>
+          `;
+          const s1 = stage.querySelector('[data-s1]');
+          if (s1) s1.addEventListener('click', () => ctx.advance('App drawer opened.'));
+          const s2 = stage.querySelector('[data-s2]');
+          if (s2) s2.addEventListener('click', () => ctx.advance('Found YouTube in search results!'));
+          const s3 = stage.querySelector('[data-s3]');
+          if (s3) s3.addEventListener('click', () => { if (ctx.currentStep === 2) ctx.advance('YouTube opened directly!'); });
+        }
+      });
+    },
+
+    // 9. Changing Wallpaper
+    'wallpaper-picker'(container, lesson, options) {
+      return createGuidedShell(container, lesson, options, {
+        steps: [
+          'Open Settings → "Wallpaper".',
+          'Pick a calm, uncluttered picture.',
+          'Tap "Set wallpaper → Both".'
+        ],
+        renderStage(stage, ctx) {
+          stage.innerHTML = `
+            <div style="background:${ctx.isDone ? '#ECFDF5' : '#F8FAFC'}; border:2px solid #CBD5E1; border-radius:14px; padding:14px;">
+              ${ctx.currentStep === 0 ? `<button type="button" data-s1 style="${btnStyle(true)}">🖼️ Settings → Wallpaper</button>` : ''}
+              ${ctx.currentStep === 1 ? `<button type="button" data-s2 style="${btnStyle(true)}">🌿 Choose Calm Nature Wallpaper</button>` : ''}
+              ${ctx.currentStep >= 2 ? `<button type="button" data-s3 style="${btnStyle(ctx.currentStep === 2)}">✅ Set wallpaper → Both</button>` : ''}
+            </div>
+          `;
+          const s1 = stage.querySelector('[data-s1]');
+          if (s1) s1.addEventListener('click', () => ctx.advance('Wallpaper gallery opened.'));
+          const s2 = stage.querySelector('[data-s2]');
+          if (s2) s2.addEventListener('click', () => ctx.advance('Calm picture selected.'));
+          const s3 = stage.querySelector('[data-s3]');
+          if (s3) s3.addEventListener('click', () => { if (ctx.currentStep === 2) ctx.advance('New wallpaper applied!'); });
+        }
+      });
+    },
+
+    // 10. Screen Lock (PIN & Fingerprint)
+    'screen-lock'(container, lesson, options) {
+      return createGuidedShell(container, lesson, options, {
+        steps: [
+          'Open Settings → "Security" → "Screen lock".',
+          'Choose "PIN", enter 2580 twice, and tap "Confirm".',
+          'Touch the "Fingerprint" sensor to finish.'
+        ],
+        renderStage(stage, ctx) {
+          stage.innerHTML = `
+            <div style="background:#F8FAFC; border:2px solid #CBD5E1; border-radius:14px; padding:14px;">
+              ${ctx.currentStep === 0 ? `<button type="button" data-s1 style="${btnStyle(true)}">🔒 Security → Screen lock</button>` : ''}
+              ${ctx.currentStep === 1 ? `<button type="button" data-s2 style="${btnStyle(true)}">🔢 Set PIN (2580) → Confirm</button>` : ''}
+              ${ctx.currentStep >= 2 ? `<button type="button" data-s3 style="${btnStyle(ctx.currentStep === 2)}">👆 Touch Fingerprint Sensor</button>` : ''}
+            </div>
+          `;
+          const s1 = stage.querySelector('[data-s1]');
+          if (s1) s1.addEventListener('click', () => ctx.advance('Screen lock options opened.'));
+          const s2 = stage.querySelector('[data-s2]');
+          if (s2) s2.addEventListener('click', () => ctx.advance('4-digit PIN confirmed!'));
+          const s3 = stage.querySelector('[data-s3]');
+          if (s3) s3.addEventListener('click', () => { if (ctx.currentStep === 2) ctx.advance('Fingerprint & PIN lock active!'); });
+        }
+      });
+    },
+
+    // 11. Keypad Languages
+    'keypad-language'(container, lesson, options) {
+      return createGuidedShell(container, lesson, options, {
+        steps: [
+          'Open Settings → "Languages & input" → "Add keyboard".',
+          'Pick your regional language and tap "Done".',
+          'Tap the "🌐 Globe" key on the keyboard to switch languages.'
+        ],
+        renderStage(stage, ctx) {
+          stage.innerHTML = `
+            <div style="background:#F8FAFC; border:2px solid #CBD5E1; border-radius:14px; padding:14px;">
+              ${ctx.currentStep === 0 ? `<button type="button" data-s1 style="${btnStyle(true)}">⌨️ Languages & input → Add keyboard</button>` : ''}
+              ${ctx.currentStep === 1 ? `<button type="button" data-s2 style="${btnStyle(true)}">🇮🇳 Add हिन्दी / ಕನ್ನಡ → Done</button>` : ''}
+              ${ctx.currentStep >= 2 ? `<button type="button" data-s3 style="${btnStyle(ctx.currentStep === 2)}">🌐 Tap Globe Key (ABC ↔ अ आ / ಅ ಆ)</button>` : ''}
+            </div>
+          `;
+          const s1 = stage.querySelector('[data-s1]');
+          if (s1) s1.addEventListener('click', () => ctx.advance('Keyboard languages opened.'));
+          const s2 = stage.querySelector('[data-s2]');
+          if (s2) s2.addEventListener('click', () => ctx.advance('Regional keyboard added!'));
+          const s3 = stage.querySelector('[data-s3]');
+          if (s3) s3.addEventListener('click', () => { if (ctx.currentStep === 2) ctx.advance('Switched keyboard language smoothly!'); });
+        }
+      });
+    },
+    // =======================================================================
+    // CATEGORY 2: INTERNET, APPS & DEVICE CONNECTIONS (5 Lessons)
+    // =======================================================================
+
+    // 1. Connecting to Wi-Fi and Using Mobile Hotspot
+    'wifi-hotspot'(container, lesson, options) {
+      return createGuidedShell(container, lesson, options, {
+        steps: [
+          'Open Settings → "Wi-Fi" and turn Wi-Fi ON.',
+          'Tap "Home_WiFi_5G", enter the password, and tap "Connect".',
+          'Open "Hotspot & tethering" and turn on "Wi-Fi hotspot" to share internet.'
+        ],
+        renderStage(stage, ctx) {
+          stage.innerHTML = `
+            <div style="background:#F8FAFC; border:2px solid #CBD5E1; border-radius:14px; padding:14px;">
+              <div style="font-weight:700; margin-bottom:10px;">
+                ${ctx.currentStep === 0 ? '📶 Wi-Fi: OFF' : ctx.currentStep === 1 ? '📶 Wi-Fi: ON (Select Network)' : ctx.currentStep === 2 ? '✅ Connected to Home_WiFi_5G' : '📡 Wi-Fi Connected + Hotspot Active'}
+              </div>
+              ${ctx.currentStep === 0 ? `<button type="button" data-s1 style="${btnStyle(true)}">📶 Settings → Turn Wi-Fi ON</button>` : ''}
+              ${ctx.currentStep === 1 ? `<button type="button" data-s2 style="${btnStyle(true)}">🔑 Select "Home_WiFi_5G" → Connect</button>` : ''}
+              ${ctx.currentStep >= 2 ? `<button type="button" data-s3 style="${btnStyle(ctx.currentStep === 2, 'background:#15803D;border-color:#15803D;color:#FFFFFF;')}">📡 Hotspot & tethering → Wi-Fi hotspot ON</button>` : ''}
+            </div>
+          `;
+          const s1 = stage.querySelector('[data-s1]');
+          if (s1) s1.addEventListener('click', () => ctx.advance('Wi-Fi turned ON!'));
+          const s2 = stage.querySelector('[data-s2]');
+          if (s2) s2.addEventListener('click', () => ctx.advance('Connected to Home_WiFi_5G!'));
+          const s3 = stage.querySelector('[data-s3]');
+          if (s3) s3.addEventListener('click', () => { if (ctx.currentStep === 2) ctx.advance('Wi-Fi & Mobile Hotspot practiced safely!'); });
+        }
+      });
+    },
+
+    // 2. Installing a Safe App Without Clicking Ads
+    'play-store-safe'(container, lesson, options) {
+      return createGuidedShell(container, lesson, options, {
+        steps: [
+          'Open the official "Google Play Store" app.',
+          'Tap "Search" and skip the item marked "Sponsored / Ad".',
+          'Tap "Install" on the genuine official app.'
+        ],
+        renderStage(stage, ctx) {
+          stage.innerHTML = `
+            <div style="background:#F8FAFC; border:2px solid #CBD5E1; border-radius:14px; padding:14px;">
+              ${ctx.currentStep === 0 ? `<button type="button" data-s1 style="${btnStyle(true)}">▶️ Open Google Play Store</button>` : ''}
+              ${ctx.currentStep === 1 ? `<button type="button" data-s2 style="${btnStyle(true)}">🔍 Tap Search (Skip Sponsored Ads)</button>` : ''}
+              ${ctx.currentStep >= 2 ? `
+                <button type="button" data-ad style="${btnStyle(false, 'background:#FEF2F2;border-color:#FCA5A5;color:#991B1B;')}">⚠️ Sponsored • Fast Win Cash App (Ad)</button>
+                <button type="button" data-s3 style="${btnStyle(ctx.currentStep === 2, 'background:#15803D;border-color:#15803D;color:#FFFFFF;')}">✅ Official App (4.6★) → Install</button>
+              ` : ''}
+            </div>
+          `;
+          const s1 = stage.querySelector('[data-s1]');
+          if (s1) s1.addEventListener('click', () => ctx.advance('Official Play Store opened.'));
+          const s2 = stage.querySelector('[data-s2]');
+          if (s2) s2.addEventListener('click', () => ctx.advance('Search results loaded—watch out for Sponsored ads!'));
+          const ad = stage.querySelector('[data-ad]');
+          if (ad) ad.addEventListener('click', () => ctx.warn('Careful! That one says "Sponsored" (an ad). Tap the green Official App button below it.'));
+          const s3 = stage.querySelector('[data-s3]');
+          if (s3) s3.addEventListener('click', () => { if (ctx.currentStep === 2) ctx.advance('Genuine app installed safely!'); });
+        }
+      });
+    },
+
+    // 3. Removing an Unwanted App Safely
+    'uninstall-app'(container, lesson, options) {
+      return createGuidedShell(container, lesson, options, {
+        steps: [
+          'Press and hold the unwanted app icon until a small menu opens.',
+          'Tap "Uninstall" from the pop-up menu.',
+          'Tap "OK" to confirm and free up phone space.'
+        ],
+        renderStage(stage, ctx) {
+          stage.innerHTML = `
+            <div style="background:#F8FAFC; border:2px solid #CBD5E1; border-radius:14px; padding:14px;">
+              ${ctx.currentStep === 0 ? `<button type="button" data-s1 style="${btnStyle(true)}">🎮 Press & Hold Unwanted Game Icon</button>` : ''}
+              ${ctx.currentStep === 1 ? `<button type="button" data-s2 style="${btnStyle(true, 'background:#B91C1C;border-color:#B91C1C;color:#FFFFFF;')}">🗑️ Tap Uninstall</button>` : ''}
+              ${ctx.currentStep >= 2 ? `<button type="button" data-s3 style="${btnStyle(ctx.currentStep === 2)}">✔️ Confirm "OK" (Frees 120 MB)</button>` : ''}
+            </div>
+          `;
+          const s1 = stage.querySelector('[data-s1]');
+          if (s1) s1.addEventListener('click', () => ctx.advance('App options menu opened.'));
+          const s2 = stage.querySelector('[data-s2]');
+          if (s2) s2.addEventListener('click', () => ctx.advance('Uninstall confirmation box appeared.'));
+          const s3 = stage.querySelector('[data-s3]');
+          if (s3) s3.addEventListener('click', () => { if (ctx.currentStep === 2) ctx.advance('Unwanted app removed cleanly!'); });
+        }
+      });
+    },
+
+    // 4. Connecting Bluetooth Speakers or Earphones
+    'bluetooth-pair'(container, lesson, options) {
+      return createGuidedShell(container, lesson, options, {
+        steps: [
+          'Turn ON your Bluetooth speaker so its pairing light blinks.',
+          'Open Settings → "Bluetooth" and switch Bluetooth ON.',
+          'Tap "Pair new device" → select your speaker → tap "Pair".'
+        ],
+        renderStage(stage, ctx) {
+          stage.innerHTML = `
+            <div style="background:#F8FAFC; border:2px solid #CBD5E1; border-radius:14px; padding:14px;">
+              ${ctx.currentStep === 0 ? `<button type="button" data-s1 style="${btnStyle(true)}">🔊 Switch ON Bluetooth Speaker</button>` : ''}
+              ${ctx.currentStep === 1 ? `<button type="button" data-s2 style="${btnStyle(true)}">ᛒ Settings → Turn Bluetooth ON</button>` : ''}
+              ${ctx.currentStep >= 2 ? `<button type="button" data-s3 style="${btnStyle(ctx.currentStep === 2, 'background:#15803D;border-color:#15803D;color:#FFFFFF;')}">🎧 Pair new device → "Home Speaker" → Pair</button>` : ''}
+            </div>
+          `;
+          const s1 = stage.querySelector('[data-s1]');
+          if (s1) s1.addEventListener('click', () => ctx.advance('Speaker is ready to pair!'));
+          const s2 = stage.querySelector('[data-s2]');
+          if (s2) s2.addEventListener('click', () => ctx.advance('Phone Bluetooth turned ON.'));
+          const s3 = stage.querySelector('[data-s3]');
+          if (s3) s3.addEventListener('click', () => { if (ctx.currentStep === 2) ctx.advance('Bluetooth speaker paired and connected!'); });
+        }
+      });
+    },
+
+    // 5. Searching Safely on Google and YouTube
+    'safe-search'(container, lesson, options) {
+      return createGuidedShell(container, lesson, options, {
+        steps: [
+          'Open "Google" or "YouTube" and tap the "Search" box.',
+          'Search simple words ("Morning Bhajans") without clicking prize pop-ups.',
+          'Choose a trusted channel and practice tapping "Back" to return.'
+        ],
+        renderStage(stage, ctx) {
+          stage.innerHTML = `
+            <div style="background:#F8FAFC; border:2px solid #CBD5E1; border-radius:14px; padding:14px;">
+              ${ctx.currentStep === 0 ? `<button type="button" data-s1 style="${btnStyle(true)}">🔍 Open Google / YouTube → Tap Search</button>` : ''}
+              ${ctx.currentStep === 1 ? `
+                <button type="button" data-popup style="${btnStyle(false, 'background:#FEF2F2;border-color:#FCA5A5;color:#991B1B;')}">🎁 Pop-up: "Congratulations! Click to Claim Prize!"</button>
+                <button type="button" data-s2 style="${btnStyle(true)}">🎤 Search "Morning Bhajans"</button>
+              ` : ''}
+              ${ctx.currentStep >= 2 ? `<button type="button" data-s3 style="${btnStyle(ctx.currentStep === 2)}">✅ Open Trusted Result → Tap Back</button>` : ''}
+            </div>
+          `;
+          const s1 = stage.querySelector('[data-s1]');
+          if (s1) s1.addEventListener('click', () => ctx.advance('Search box ready.'));
+          const pop = stage.querySelector('[data-popup]');
+          if (pop) pop.addEventListener('click', () => ctx.warn('Never tap prize pop-ups! Tap "Search Morning Bhajans" below instead.'));
+          const s2 = stage.querySelector('[data-s2]');
+          if (s2) s2.addEventListener('click', () => ctx.advance('Safe search results shown!'));
+          const s3 = stage.querySelector('[data-s3]');
+          if (s3) s3.addEventListener('click', () => { if (ctx.currentStep === 2) ctx.advance('Searched safely and returned using Back!'); });
+        }
+      });
+    },
+
+    // =======================================================================
+    // CATEGORY 6: MOBILE PHONE SECURITY & DEVICE PROTECTION (6 Lessons)
+    // =======================================================================
+
+    // 1. Turning On Find My Device
+    'find-device'(container, lesson, options) {
+      return createGuidedShell(container, lesson, options, {
+        steps: [
+          'Open Settings → "Security" (or "Google") → "Find My Device".',
+          'Turn ON "Find My Device".',
+          'Keep "Location" turned ON so the map position stays accurate.'
+        ],
+        renderStage(stage, ctx) {
+          stage.innerHTML = `
+            <div style="background:#F8FAFC; border:2px solid #CBD5E1; border-radius:14px; padding:14px;">
+              ${ctx.currentStep === 0 ? `<button type="button" data-s1 style="${btnStyle(true)}">⚙️ Settings → Security → Find My Device</button>` : ''}
+              ${ctx.currentStep === 1 ? `<button type="button" data-s2 style="${btnStyle(true)}">📍 Turn ON Find My Device</button>` : ''}
+              ${ctx.currentStep >= 2 ? `<button type="button" data-s3 style="${btnStyle(ctx.currentStep === 2, 'background:#15803D;border-color:#15803D;color:#FFFFFF;')}">🗺️ Confirm Location is ON</button>` : ''}
+            </div>
+          `;
+          const s1 = stage.querySelector('[data-s1]');
+          if (s1) s1.addEventListener('click', () => ctx.advance('Find My Device screen opened.'));
+          const s2 = stage.querySelector('[data-s2]');
+          if (s2) s2.addEventListener('click', () => ctx.advance('Find My Device enabled!'));
+          const s3 = stage.querySelector('[data-s3]');
+          if (s3) s3.addEventListener('click', () => { if (ctx.currentStep === 2) ctx.advance('Your phone can now be located or rung if misplaced!'); });
+        }
+      });
+    },
+
+    // 2. Checking Google Play Protect for Virus Safety
+    'play-protect'(container, lesson, options) {
+      return createGuidedShell(container, lesson, options, {
+        steps: [
+          'Open "Google Play Store" and tap your Profile icon in the top-right corner.',
+          'Tap "Play Protect" from the menu.',
+          'Tap "Scan" to check your apps for virus safety.'
+        ],
+        renderStage(stage, ctx) {
+          stage.innerHTML = `
+            <div style="background:#F8FAFC; border:2px solid #CBD5E1; border-radius:14px; padding:14px;">
+              ${ctx.currentStep === 0 ? `<button type="button" data-s1 style="${btnStyle(true)}">👤 Play Store → Tap Profile Icon</button>` : ''}
+              ${ctx.currentStep === 1 ? `<button type="button" data-s2 style="${btnStyle(true)}">🛡️ Tap Play Protect</button>` : ''}
+              ${ctx.currentStep >= 2 ? `<button type="button" data-s3 style="${btnStyle(ctx.currentStep === 2, 'background:#15803D;border-color:#15803D;color:#FFFFFF;')}">🔍 Tap Scan (Checks All Apps)</button>` : ''}
+            </div>
+          `;
+          const s1 = stage.querySelector('[data-s1]');
+          if (s1) s1.addEventListener('click', () => ctx.advance('Account menu opened.'));
+          const s2 = stage.querySelector('[data-s2]');
+          if (s2) s2.addEventListener('click', () => ctx.advance('Google Play Protect opened.'));
+          const s3 = stage.querySelector('[data-s3]');
+          if (s3) s3.addEventListener('click', () => { if (ctx.currentStep === 2) ctx.advance('Scan complete: No harmful apps found!'); });
+        }
+      });
+    },
+
+    // 3. Managing App Permissions (Camera, Mic, Location)
+    'app-permissions'(container, lesson, options) {
+      return createGuidedShell(container, lesson, options, {
+        steps: [
+          'Open Settings → "Apps" and select a sample app ("Torch App").',
+          'Tap "Permissions" to see what sensors it asks for.',
+          'Choose "Don’t allow" for unnecessary Location/Mic access.'
+        ],
+        renderStage(stage, ctx) {
+          stage.innerHTML = `
+            <div style="background:#F8FAFC; border:2px solid #CBD5E1; border-radius:14px; padding:14px;">
+              ${ctx.currentStep === 0 ? `<button type="button" data-s1 style="${btnStyle(true)}">📱 Settings → Apps → Select "Torch App"</button>` : ''}
+              ${ctx.currentStep === 1 ? `<button type="button" data-s2 style="${btnStyle(true)}">🔐 Tap Permissions (Camera, Mic, Location)</button>` : ''}
+              ${ctx.currentStep >= 2 ? `<button type="button" data-s3 style="${btnStyle(ctx.currentStep === 2, 'background:#15803D;border-color:#15803D;color:#FFFFFF;')}">🚫 Location & Mic → Tap "Don’t allow"</button>` : ''}
+            </div>
+          `;
+          const s1 = stage.querySelector('[data-s1]');
+          if (s1) s1.addEventListener('click', () => ctx.advance('App info opened.'));
+          const s2 = stage.querySelector('[data-s2]');
+          if (s2) s2.addEventListener('click', () => ctx.advance('Permissions list opened.'));
+          const s3 = stage.querySelector('[data-s3]');
+          if (s3) s3.addEventListener('click', () => { if (ctx.currentStep === 2) ctx.advance('Unnecessary permissions blocked safely!'); });
+        }
+      });
+    },
+
+    // 4. Installing Safe Phone and App Updates
+    'system-updates'(container, lesson, options) {
+      return createGuidedShell(container, lesson, options, {
+        steps: [
+          'Check that Wi-Fi is connected and battery is above 50%.',
+          'Open Settings → "System update" (or "Software update").',
+          'Tap "Download and install" to update safely.'
+        ],
+        renderStage(stage, ctx) {
+          stage.innerHTML = `
+            <div style="background:#F8FAFC; border:2px solid #CBD5E1; border-radius:14px; padding:14px;">
+              ${ctx.currentStep === 0 ? `<button type="button" data-s1 style="${btnStyle(true)}">🔋 Verify Wi-Fi ON & Battery 82%</button>` : ''}
+              ${ctx.currentStep === 1 ? `<button type="button" data-s2 style="${btnStyle(true)}">⚙️ Settings → System update</button>` : ''}
+              ${ctx.currentStep >= 2 ? `<button type="button" data-s3 style="${btnStyle(ctx.currentStep === 2, 'background:#15803D;border-color:#15803D;color:#FFFFFF;')}">⬇️ Tap "Download and install"</button>` : ''}
+            </div>
+          `;
+          const s1 = stage.querySelector('[data-s1]');
+          if (s1) s1.addEventListener('click', () => ctx.advance('Wi-Fi and battery ready for update!'));
+          const s2 = stage.querySelector('[data-s2]');
+          if (s2) s2.addEventListener('click', () => ctx.advance('Security update found!'));
+          const s3 = stage.querySelector('[data-s3]');
+          if (s3) s3.addEventListener('click', () => { if (ctx.currentStep === 2) ctx.advance('Phone & security patches updated!'); });
+        }
+      });
+    },
+
+    // 5. Hiding Private Messages on the Lock Screen
+    'lock-notifications'(container, lesson, options) {
+      return createGuidedShell(container, lesson, options, {
+        steps: [
+          'Open Settings → "Notifications" (or "Lock screen").',
+          'Tap "Notifications on lock screen".',
+          'Choose "Hide sensitive content" so OTPs stay private until unlocked.'
+        ],
+        renderStage(stage, ctx) {
+          stage.innerHTML = `
+            <div style="background:#F8FAFC; border:2px solid #CBD5E1; border-radius:14px; padding:14px;">
+              ${ctx.currentStep === 0 ? `<button type="button" data-s1 style="${btnStyle(true)}">🔔 Settings → Notifications / Lock screen</button>` : ''}
+              ${ctx.currentStep === 1 ? `<button type="button" data-s2 style="${btnStyle(true)}">📲 Tap "Notifications on lock screen"</button>` : ''}
+              ${ctx.currentStep >= 2 ? `<button type="button" data-s3 style="${btnStyle(ctx.currentStep === 2, 'background:#15803D;border-color:#15803D;color:#FFFFFF;')}">🙈 Select "Hide sensitive content"</button>` : ''}
+            </div>
+          `;
+          const s1 = stage.querySelector('[data-s1]');
+          if (s1) s1.addEventListener('click', () => ctx.advance('Notification settings opened.'));
+          const s2 = stage.querySelector('[data-s2]');
+          if (s2) s2.addEventListener('click', () => ctx.advance('Lock-screen options shown.'));
+          const s3 = stage.querySelector('[data-s3]');
+          if (s3) s3.addEventListener('click', () => { if (ctx.currentStep === 2) ctx.advance('Bank OTPs & private messages are now hidden on Lock Screen!'); });
+        }
+      });
+    },
+
+    // 6. Protecting Your SIM and Backing Up Contacts & Photos
+    'sim-backup'(container, lesson, options) {
+      return createGuidedShell(container, lesson, options, {
+        steps: [
+          'Open Settings → "Security" → "SIM card lock" to protect your SIM.',
+          'Open Settings → "System" → "Backup" and tap "Back up now".',
+          'Turn ON "Google Photos" backup so family memories stay safe.'
+        ],
+        renderStage(stage, ctx) {
+          stage.innerHTML = `
+            <div style="background:#F8FAFC; border:2px solid #CBD5E1; border-radius:14px; padding:14px;">
+              ${ctx.currentStep === 0 ? `<button type="button" data-s1 style="${btnStyle(true)}">💳 Security → SIM card lock</button>` : ''}
+              ${ctx.currentStep === 1 ? `<button type="button" data-s2 style="${btnStyle(true)}">☁️ System → Backup → Back up now</button>` : ''}
+              ${ctx.currentStep >= 2 ? `<button type="button" data-s3 style="${btnStyle(ctx.currentStep === 2, 'background:#15803D;border-color:#15803D;color:#FFFFFF;')}">🖼️ Turn ON Google Photos Backup</button>` : ''}
+            </div>
+          `;
+          const s1 = stage.querySelector('[data-s1]');
+          if (s1) s1.addEventListener('click', () => ctx.advance('SIM card protection checked.'));
+          const s2 = stage.querySelector('[data-s2]');
+          if (s2) s2.addEventListener('click', () => ctx.advance('Contacts & settings backed up to Google!'));
+          const s3 = stage.querySelector('[data-s3]');
+          if (s3) s3.addEventListener('click', () => { if (ctx.currentStep === 2) ctx.advance('SIM protected and Contacts + Photos backed up!'); });
+        }
+      });
+    }
   };
-}
 
-export const DEVICE_SIMULATORS = DEVICE_SECURITY_LESSONS.reduce((registry, lesson) => {
-  const renderer = createSimulatorHostRenderer(lesson.id);
-  registry[lesson.id] = renderer;
-  if (lesson.simulatorType && !registry[lesson.simulatorType]) {
-    registry[lesson.simulatorType] = renderer;
-  }
-  return registry;
-}, {});
-
-Object.keys(ICON_PLACEMENTS).forEach((lessonId) => {
-  if (!DEVICE_SIMULATORS[lessonId]) {
-    DEVICE_SIMULATORS[lessonId] = createSimulatorHostRenderer(lessonId);
-  }
-});
-
-export default DEVICE_SIMULATORS;
+  // Register on window.Simulators so simulator-host.js mounts each lesson automatically
+  global.Simulators = global.Simulators || {};
+  Object.assign(global.Simulators, DEVICE_SIMULATORS);
+})(window);
